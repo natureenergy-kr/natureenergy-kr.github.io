@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>네이처에너지솔루션</title>
-  <meta name="description" content="네이처에너지솔루션 — 공장·창고·축사·주택 지붕 태양광 설비, 인허가·시공·에너지공단 정책자금·서울보증보험 연계 원스톱 솔루션. 상담 02-852-8471">
+  <meta name="description" content="네이처에너지솔루션 — 공장·창고·축사·주택 지붕 태양광 설비, 인허가·선로 검토·설계·시공·사후관리 원스톱 솔루션. 태양광 20년 실무 경험의 대표·경영진이 자금 계획과 절세·감면까지 함께 설계합니다. 상담 02-852-8471">
   <style>
     :root {
       --bg: #f6f8f6;
@@ -16,6 +16,7 @@
       --brand: #176b3a;
       --brand-deep: #0e4a27;
       --brand-light: #e5f3ea;
+      --on-brand: #ffffff;
       --accent: #d98a16;
       --accent-ink: #8a5200;
       --accent-soft: #fbf0dc;
@@ -34,6 +35,7 @@
         --brand: #34a862;
         --brand-deep: #1b6e3c;
         --brand-light: #1a3324;
+        --on-brand: #0b1a10;
         --accent: #f5b041;
         --accent-ink: #f5c06a;
         --accent-soft: #3a2c12;
@@ -57,22 +59,22 @@
     .wrap {
       max-width: 1040px;
       margin: 0 auto;
-      padding: 0 18px calc(88px + env(safe-area-inset-bottom));
+      padding: 0 18px calc(104px + env(safe-area-inset-bottom));
     }
 
-    /* Top Nav */
-    .topbar {
+    /* Sticky head: brand row + always-visible tab bar */
+    .site-head {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      z-index: 40;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
     .topbar-inner {
       max-width: 1040px;
       margin: 0 auto;
-      padding: 12px 18px;
+      padding: 10px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -86,36 +88,88 @@
       font-size: 17px;
       letter-spacing: -0.02em;
       color: var(--brand);
+      min-width: 0;
     }
-    .nav-links {
-      display: none;
-      gap: 16px;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-    .nav-links a:hover { color: var(--brand); }
+    .logo span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .top-cta {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       background: var(--brand);
-      color: #fff;
-      padding: 8px 14px;
+      color: var(--on-brand);
+      padding: 9px 14px;
+      min-height: 40px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
       white-space: nowrap;
+      flex: none;
     }
 
-    @media (min-width: 900px) {
-      .nav-links { display: flex; }
+    .tabbar {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
     }
+    .tabbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x proximity;
+    }
+    .tabbar-inner::-webkit-scrollbar { display: none; }
+    .tab {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 15px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+      border: 1.5px solid transparent;
+      scroll-snap-align: center;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .tab:hover { color: var(--brand); }
+    .tab:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+    .tab[aria-current="true"] {
+      background: var(--brand);
+      color: var(--on-brand);
+      border-color: var(--brand);
+    }
+    @media (min-width: 900px) {
+      .tabbar-inner { padding: 8px 18px; gap: 6px; }
+      .tab { padding: 0 18px; font-size: 14.5px; }
+    }
+
+    /* Views */
+    .view { margin: 0; }
+    .view[hidden] { display: none; }
+    .view { animation: viewIn 0.22s ease; }
+    @keyframes viewIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .view { animation: none; }
+    }
+    .view > .sec-head:first-child { margin-top: 24px; }
+    .block { margin-top: 36px; }
 
     /* Hero */
     .hero {
       position: relative;
-      margin: 18px 0 28px;
+      margin: 18px 0 24px;
       border-radius: 22px;
       overflow: hidden;
       min-height: 320px;
@@ -166,7 +220,7 @@
     .hero p {
       margin: 0 0 18px;
       font-size: clamp(14px, 2vw, 16px);
-      color: rgba(255, 255, 255, 0.9);
+      color: rgba(255, 255, 255, 0.92);
       max-width: 600px;
     }
     .hero-actions {
@@ -180,6 +234,7 @@
       justify-content: center;
       gap: 7px;
       padding: 12px 18px;
+      min-height: 44px;
       border-radius: 12px;
       font-size: 14px;
       font-weight: 700;
@@ -192,8 +247,7 @@
     .btn-ghost { background: rgba(255, 255, 255, 0.18); color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); }
     .btn-outline { background: var(--surface); color: var(--brand); border: 1.5px solid var(--brand); }
 
-    /* Sections */
-    section { margin: 34px 0; }
+    /* Section headers */
     .sec-head { margin-bottom: 16px; }
     .sec-eyebrow {
       font-size: 12px;
@@ -207,12 +261,85 @@
       font-size: clamp(20px, 3vw, 26px);
       font-weight: 800;
       letter-spacing: -0.02em;
+      line-height: 1.3;
     }
     .sec-desc {
       margin: 0;
       font-size: 14px;
       color: var(--text-muted);
     }
+
+    /* Home: summary stats + quick menu */
+    .home-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 0 0 30px;
+    }
+    @media (min-width: 720px) {
+      .home-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    }
+    .home-stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 14px 13px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .home-stat strong {
+      display: block;
+      font-size: clamp(16px, 2.4vw, 19px);
+      font-weight: 900;
+      color: var(--brand);
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .home-stat span {
+      display: block;
+      margin-top: 4px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 720px) {
+      .quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .quick-card {
+      display: grid;
+      grid-template-columns: 44px 1fr 20px;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 16px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .quick-card:hover { border-color: var(--brand); }
+    .quick-card:active { transform: scale(0.99); }
+    .quick-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--brand-light);
+      color: var(--brand);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+    }
+    .quick-card h3 { margin: 0 0 2px; font-size: 15.5px; font-weight: 800; }
+    .quick-card p { margin: 0; font-size: 12.5px; color: var(--text-muted); line-height: 1.45; }
+    .quick-arrow { color: var(--brand); font-weight: 800; font-size: 18px; text-align: center; }
 
     /* Grid cards */
     .grid-3 {
@@ -303,6 +430,108 @@
     .profile dt { color: var(--text-muted); font-weight: 700; font-size: 12.5px; padding-top: 1px; }
     .profile dd { margin: 0; font-weight: 600; }
 
+    /* Leadership strengths */
+    .leader-banner {
+      background: var(--brand-deep);
+      color: #fff;
+      border-radius: 20px;
+      padding: 22px 22px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .leader-banner .lb-kicker {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.78);
+      text-transform: uppercase;
+    }
+    .leader-banner h3 {
+      margin: 6px 0 8px;
+      font-size: clamp(19px, 2.6vw, 24px);
+      font-weight: 800;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+    }
+    .leader-banner p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.9);
+    }
+    .leader-banner .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .leader-banner .chips span {
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .strength-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 720px) {
+      .strength-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .strength-grid > .strength:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    }
+    .strength {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 14px;
+      align-items: start;
+      min-width: 0;
+    }
+    .strength-num {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--brand-light);
+      color: var(--brand);
+      font-weight: 900;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.02em;
+    }
+    .strength h3 {
+      margin: 2px 0 5px;
+      font-size: 16.5px;
+      font-weight: 800;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+    }
+    .strength p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.68;
+    }
+    .strength .strength-tag {
+      display: inline-block;
+      margin-top: 9px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--accent-ink);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
     /* Process steps */
     .steps {
       list-style: none;
@@ -336,7 +565,7 @@
       height: 30px;
       border-radius: 999px;
       background: var(--brand);
-      color: #fff;
+      color: var(--on-brand);
       font-weight: 800;
       font-size: 14px;
       display: inline-flex;
@@ -458,7 +687,8 @@
       margin: 10px 0 18px;
     }
     .chip {
-      padding: 8px 14px;
+      padding: 0 14px;
+      min-height: 44px;
       border-radius: 999px;
       border: 1.5px solid var(--border);
       background: var(--bg);
@@ -481,6 +711,7 @@
     .range-row input[type="range"] {
       flex: 1;
       accent-color: var(--brand);
+      min-height: 44px;
     }
     .range-val {
       min-width: 84px;
@@ -708,18 +939,18 @@
     .contact-list li { display: flex; gap: 8px; align-items: flex-start; }
     .contact-list span.lbl {
       min-width: 60px;
-      color: rgba(255, 255, 255, 0.72);
+      color: rgba(255, 255, 255, 0.74);
       font-weight: 600;
       flex: none;
     }
     .contact-list a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 
     .site-footer {
-      margin-top: 40px;
-      padding: 22px 0 4px;
+      margin-top: 36px;
+      padding: 20px 0 4px;
       border-top: 1px solid var(--border);
       display: grid;
-      gap: 10px;
+      gap: 8px;
       font-size: 12.5px;
       color: var(--text-muted);
     }
@@ -754,11 +985,17 @@
       .mobile-bar { display: none; }
     }
   </style>
+  <noscript>
+    <style>
+      .view[hidden] { display: block !important; }
+      .tabbar { display: none; }
+    </style>
+  </noscript>
 </head>
 <body>
-  <header class="topbar">
+  <header class="site-head">
     <div class="topbar-inner">
-      <div class="logo">
+      <a class="logo" href="#home" aria-label="네이처에너지솔루션 홈">
         <svg width="28" height="28" viewBox="0 0 40 40" fill="none" aria-hidden="true">
           <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2.5" fill="#e8f5ec"/>
           <circle cx="20" cy="14" r="5" fill="#d98a16"/>
@@ -766,34 +1003,81 @@
           <path d="M20 32C20 24 26 20 32 20C30 27 26 31 20 32Z" fill="#2aa85c"/>
         </svg>
         <span>네이처에너지솔루션</span>
-      </div>
-      <nav class="nav-links">
-        <a href="#about">회사소개</a>
-        <a href="#solutions">사업분야</a>
-        <a href="#process">진행절차</a>
-        <a href="#cases">시공사진</a>
-        <a href="#estimator">간편진단</a>
-        <a href="#contact">상담문의</a>
-      </nav>
+      </a>
       <a class="top-cta" href="tel:02-852-8471">📞 02-852-8471</a>
     </div>
+    <nav class="tabbar" aria-label="주요 메뉴">
+      <div class="tabbar-inner" id="tabbar">
+        <a class="tab" href="#home" data-view="home" aria-current="true">홈</a>
+        <a class="tab" href="#about" data-view="about">회사소개</a>
+        <a class="tab" href="#solutions" data-view="solutions">사업분야</a>
+        <a class="tab" href="#estimator" data-view="estimator">간편진단</a>
+        <a class="tab" href="#cases" data-view="cases">시공사례</a>
+        <a class="tab" href="#contact" data-view="contact">상담문의</a>
+      </div>
+    </nav>
   </header>
 
   <main class="wrap">
-    <section class="hero">
-      <img src="hero.png" alt="네이처에너지솔루션 태양광 발전소 전경">
-      <div class="hero-content">
-        <span class="hero-badge">인허가부터 시설자금까지 · 태양광 원스톱 솔루션</span>
-        <h1>지속 가능한 내일,<br>네이처에너지솔루션이 함께 합니다.</h1>
-        <p>공장·창고·축사 지붕 태양광부터 한국에너지공단 지원사업, 서울보증보험 무자본 협력 금융까지 사업장 조건에 맞는 최적의 솔루션을 설계해 드립니다.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="tel:02-852-8471">📞 전화 상담 (02-852-8471)</a>
-          <a class="btn btn-ghost" href="#estimator">⚡ 설치 가능 용량 확인하기</a>
+
+    <!-- 홈 -->
+    <section class="view" id="view-home" data-view="home" aria-label="홈">
+      <div class="hero">
+        <img src="hero.png" alt="네이처에너지솔루션 태양광 발전소 전경">
+        <div class="hero-content">
+          <span class="hero-badge">인허가부터 시설자금까지 · 태양광 원스톱 솔루션</span>
+          <h1>지속 가능한 내일,<br>네이처에너지솔루션이 함께 합니다.</h1>
+          <p>공장·창고·축사 지붕 태양광부터 한국에너지공단 지원사업, 서울보증보험 협력 금융까지 — 태양광 현장 20년 실무 경험으로 사업장 조건에 맞는 최적의 솔루션을 설계해 드립니다.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="tel:02-852-8471">📞 전화 상담 (02-852-8471)</a>
+            <a class="btn btn-ghost" href="#estimator">⚡ 설치 가능 용량 확인하기</a>
+          </div>
         </div>
+      </div>
+
+      <div class="home-stats" aria-label="핵심 요약">
+        <div class="home-stat"><strong>20년 실무 경험</strong><span>태양광 전문기업에서 쌓은 현장·사업 노하우</span></div>
+        <div class="home-stat"><strong>토탈 솔루션</strong><span>인허가·선로 검토·설계·시공·사후관리 원스톱</span></div>
+        <div class="home-stat"><strong>세금·자금 설계</strong><span>회계 전공 절세·감면, 에너지공단·서울보증보험 자금 계획</span></div>
+        <div class="home-stat"><strong>전기자격증 보유</strong><span>현장 경험과 전기 전문 자격을 갖춘 기술·실무 역량</span></div>
+      </div>
+
+      <div class="sec-head">
+        <div class="sec-eyebrow">Quick Menu</div>
+        <h2 class="sec-title">무엇이 궁금하신가요?</h2>
+        <p class="sec-desc">위 메뉴에서 원하는 항목을 누르면 해당 내용만 한 화면에 깔끔하게 보여 드립니다.</p>
+      </div>
+      <div class="quick-grid">
+        <a class="quick-card" href="#about">
+          <span class="quick-icon" aria-hidden="true">🏢</span>
+          <span><h3>회사소개</h3><p>네이처에너지솔루션 소개와 대표·경영진의 5가지 강점</p></span>
+          <span class="quick-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="quick-card" href="#solutions">
+          <span class="quick-icon" aria-hidden="true">☀️</span>
+          <span><h3>사업분야</h3><p>핵심 사업 3가지 · 자가소비형 vs 발전사업형 · 5단계 진행 절차</p></span>
+          <span class="quick-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="quick-card" href="#estimator">
+          <span class="quick-icon" aria-hidden="true">⚡</span>
+          <span><h3>간편진단</h3><p>건물 유형과 지붕 면적으로 예상 설치 용량과 지원사업 확인</p></span>
+          <span class="quick-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="quick-card" href="#cases">
+          <span class="quick-icon" aria-hidden="true">📷</span>
+          <span><h3>시공사례</h3><p>드론 항공 전경부터 구조물·모듈·수전설비까지 12장</p></span>
+          <span class="quick-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="quick-card" href="#contact">
+          <span class="quick-icon" aria-hidden="true">📞</span>
+          <span><h3>상담문의</h3><p>전화 02-852-8471 · 이메일 · 사무실 주소</p></span>
+          <span class="quick-arrow" aria-hidden="true">→</span>
+        </a>
       </div>
     </section>
 
-    <section id="about">
+    <!-- 회사소개 -->
+    <section class="view" id="view-about" data-view="about" aria-label="회사소개" hidden>
       <div class="sec-head">
         <div class="sec-eyebrow">About Us</div>
         <h2 class="sec-title">네이처에너지솔루션을 소개합니다</h2>
@@ -813,39 +1097,117 @@
           <div><dt>대표 전화</dt><dd>02-852-8471</dd></div>
         </dl>
       </div>
+
+      <div class="block" id="leadership">
+        <div class="sec-head">
+          <div class="sec-eyebrow">Leadership</div>
+          <h2 class="sec-title">대표·경영진의 강점</h2>
+          <p class="sec-desc">태양광 현장 20년의 실무 경험과 회계·재무 전문성을 바탕으로, 시공 그 이상 — 사업주의 자금과 세금까지 함께 설계합니다.</p>
+        </div>
+        <div class="leader-banner">
+          <div class="lb-kicker">Why Our Leadership</div>
+          <h3>현장을 아는 사람이 자금과 세금까지 챙깁니다.</h3>
+          <p>태양광 전문기업에서 20년 가까이 현장과 사업을 이끌어 온 대표·경영진이 직접 상담부터 준공까지 챙깁니다. 인허가·선로 검토·시공은 물론, 회계·재무 전문성으로 사업주에게 꼭 필요한 자금 조달 계획과 절세·감면 혜택까지 함께 설계하는 것이 네이처에너지솔루션의 차별점입니다.</p>
+          <div class="chips">
+            <span>20년 태양광 실무</span>
+            <span>원스톱 토탈 솔루션</span>
+            <span>자금 조달·운용 설계</span>
+            <span>절세·감면 실적</span>
+            <span>전기자격증 보유</span>
+          </div>
+        </div>
+        <div class="strength-grid">
+          <div class="strength">
+            <span class="strength-num" aria-hidden="true">01</span>
+            <div>
+              <h3>태양광 전문기업 20년 실무 경험</h3>
+              <p>태양광 전문기업에서 20년 가까이 쌓아 온 현장·사업 노하우로 지붕 구조와 선로 조건을 먼저 읽고, 실제로 설치 가능한 용량과 사업성을 솔직하게 안내합니다. 오랜 기간 검증된 진행 이력이 그대로 상담의 기준이 됩니다.</p>
+              <span class="strength-tag">20년 현장·사업 노하우</span>
+            </div>
+          </div>
+          <div class="strength">
+            <span class="strength-num" aria-hidden="true">02</span>
+            <div>
+              <h3>인허가부터 사후관리까지 토탈 솔루션</h3>
+              <p>인허가·선로 검토·설계·시공·사용전검사·사후관리까지 전 과정을 한 곳에서 원스톱으로 해결합니다. 여러 업체를 오가며 발품 팔 필요 없이, 한 사람이 끝까지 책임지고 진행합니다.</p>
+              <span class="strength-tag">원스톱 전 과정 책임</span>
+            </div>
+          </div>
+          <div class="strength">
+            <span class="strength-num" aria-hidden="true">03</span>
+            <div>
+              <h3>재무업무 경험 &amp; 클라이언트 자금 계획</h3>
+              <p>태양광 사업체의 재무 업무를 직접 맡아 온 경험으로, 시공 클라이언트의 자금 조달과 운용 계획을 함께 설계합니다. 한국에너지공단 지원사업과 서울보증보험 협력 금융까지 엮어 초기 자본 부담을 낮추는 방안을 제안합니다.</p>
+              <span class="strength-tag">에너지공단 · 서울보증보험 연계</span>
+            </div>
+          </div>
+          <div class="strength">
+            <span class="strength-num" aria-hidden="true">04</span>
+            <div>
+              <h3>회계 전공 바탕 절세·감면 실적</h3>
+              <p>회계를 전공한 실무 경험을 살려 거래처가 받을 수 있는 세금 절세 혜택과 투자세액공제·감면 제도를 꼼꼼히 챙겨 왔습니다. 시공 비용만 보는 것이 아니라, 사업주가 실제로 체감하는 절감까지 함께 설계합니다.</p>
+              <span class="strength-tag">투자세액공제 · 감면 실적</span>
+            </div>
+          </div>
+          <div class="strength">
+            <span class="strength-num" aria-hidden="true">05</span>
+            <div>
+              <h3>현장 경험 기반 전기자격증 보유</h3>
+              <p>단순 영업에 그치지 않고 현장 실무 경험을 쌓아 전기 분야 자격증을 보유하고 있습니다. 현장 실무와 전기 전문 자격을 모두 갖춘 기술·실무 역량으로 시공 품질과 안전을 직접 확인합니다.</p>
+              <span class="strength-tag">현장 실무 + 전기 전문 자격</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="block" id="why">
+        <div class="sec-head">
+          <div class="sec-eyebrow">Why Nature Energy</div>
+          <h2 class="sec-title">실무 중심 원스톱 솔루션의 강점</h2>
+          <p class="sec-desc">인허가·선로 검토부터 설계·시공, 정책자금 연계까지 한 곳에서 책임지고 진행합니다.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-icon">📐</div>
+            <h3>현장·지붕·선로 사전 검토</h3>
+            <p>지붕 구조와 면적·경사, 음영, 한전 선로 용량을 먼저 따져 실제 설치 가능한 용량과 사업성을 솔직하게 안내합니다.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">📑</div>
+            <h3>인허가·계약 실무 대행</h3>
+            <p>발전사업 허가, 개발행위 허가 등 까다로운 인허가 절차를 대행하고 공사 계약 조건을 명확히 정리합니다.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🛠️</div>
+            <h3>안전 구조물·모듈 책임 시공</h3>
+            <p>풍압과 적설을 견디는 철골 가대와 보강 구조, 누수를 막는 방수 마감까지 안전 기준에 맞춰 책임 시공합니다.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">✅</div>
+            <h3>사용전검사·사후관리</h3>
+            <p>한국전기안전공사 사용전검사에 대응해 발전을 시작하고, 준공 후에도 모니터링과 유지·보수를 함께 챙깁니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="block" id="nature">
+        <div class="sec-head">
+          <div class="sec-eyebrow">N · A · T · U · R · E</div>
+          <h2 class="sec-title">우리가 지키는 여섯 가지 약속</h2>
+        </div>
+        <div class="nature-grid">
+          <div class="nature-pill"><strong>N</strong><b>Nature</b><span>자연</span></div>
+          <div class="nature-pill"><strong>A</strong><b>Amazing</b><span>놀라운</span></div>
+          <div class="nature-pill"><strong>T</strong><b>Trust</b><span>신뢰</span></div>
+          <div class="nature-pill"><strong>U</strong><b>Unity</b><span>화합</span></div>
+          <div class="nature-pill"><strong>R</strong><b>Renewal</b><span>새로움</span></div>
+          <div class="nature-pill"><strong>E</strong><b>Expansion</b><span>확장</span></div>
+        </div>
+      </div>
     </section>
 
-    <section id="why">
-      <div class="sec-head">
-        <div class="sec-eyebrow">Why Nature Energy</div>
-        <h2 class="sec-title">실무 중심 원스톱 솔루션의 강점</h2>
-        <p class="sec-desc">인허가·선로 검토부터 설계·시공, 정책자금 연계까지 한 곳에서 책임지고 진행합니다.</p>
-      </div>
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-icon">📐</div>
-          <h3>현장·지붕·선로 사전 검토</h3>
-          <p>지붕 구조와 면적·경사, 음영, 한전 선로 용량을 먼저 따져 실제 설치 가능한 용량과 사업성을 솔직하게 안내합니다.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">📑</div>
-          <h3>인허가·계약 실무 대행</h3>
-          <p>발전사업 허가, 개발행위 허가 등 까다로운 인허가 절차를 대행하고 공사 계약 조건을 명확히 정리합니다.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">🛠️</div>
-          <h3>안전 구조물·모듈 책임 시공</h3>
-          <p>풍압과 적설을 견디는 철골 가대와 보강 구조, 누수를 막는 방수 마감까지 안전 기준에 맞춰 책임 시공합니다.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">✅</div>
-          <h3>사용전검사·사후관리</h3>
-          <p>한국전기안전공사 사용전검사에 대응해 발전을 시작하고, 준공 후에도 모니터링과 유지·보수를 함께 챙깁니다.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="solutions">
+    <!-- 사업분야 -->
+    <section class="view" id="view-solutions" data-view="solutions" aria-label="사업분야" hidden>
       <div class="sec-head">
         <div class="sec-eyebrow">Core Business</div>
         <h2 class="sec-title">네이처에너지솔루션 핵심 사업</h2>
@@ -868,96 +1230,82 @@
           <p>한국에너지공단 건물지원사업(지붕 위 자가소비형 보조금) 및 재생에너지 금융지원(장기 저리 융자) 요건을 맞춤 안내합니다.</p>
         </div>
       </div>
-    </section>
 
-    <section id="process">
-      <div class="sec-head">
-        <div class="sec-eyebrow">Process</div>
-        <h2 class="sec-title">상담부터 준공까지, 5단계 진행 절차</h2>
-        <p class="sec-desc">어느 단계에서 무엇을 확인하고 준비해야 하는지 미리 알려드립니다.</p>
-      </div>
-      <ol class="steps">
-        <li class="step">
-          <span class="step-num">1</span>
-          <h3>현장·지붕·선로 타당성 검토</h3>
-          <p>지붕 구조·면적·방향과 음영, 한전 선로 용량을 확인해 설치 가능 용량과 예상 사업성을 검토합니다.</p>
-        </li>
-        <li class="step">
-          <span class="step-num">2</span>
-          <h3>인허가 및 계약</h3>
-          <p>발전사업 허가·개발행위 등 인허가 절차를 진행하고, 공사 범위와 조건을 정해 계약합니다.</p>
-        </li>
-        <li class="step">
-          <span class="step-num">3</span>
-          <h3>에너지공단·서울보증보험 자금 설계</h3>
-          <p>한국에너지공단 정책자금(건물지원·융자지원)과 서울보증보험 협력 금융을 조합해 초기 자본 부담을 낮춥니다.</p>
-        </li>
-        <li class="step">
-          <span class="step-num">4</span>
-          <h3>안전 구조물·모듈 책임 시공</h3>
-          <p>구조 검토에 맞춘 철골 가대와 보강재, 방수 마감 위에 모듈을 설치합니다. 현장 안전과 품질을 책임집니다.</p>
-        </li>
-        <li class="step">
-          <span class="step-num">5</span>
-          <h3>사용전검사 및 사후관리</h3>
-          <p>한국전기안전공사 사용전검사를 마치면 발전을 시작합니다. 준공 후에도 발전량 모니터링과 사후관리를 이어갑니다.</p>
-        </li>
-      </ol>
-    </section>
-
-    <section id="types">
-      <div class="sec-head">
-        <div class="sec-eyebrow">Compare</div>
-        <h2 class="sec-title">자가소비형 vs 발전사업(매전)형</h2>
-        <p class="sec-desc">같은 지붕이라도 전기요금을 줄일지, 발전 수익을 낼지에 따라 설계와 자금 구조가 달라집니다.</p>
-      </div>
-      <div class="compare">
-        <div class="compare-col">
-          <div class="compare-head">
-            <span class="compare-tag">자가소비형</span>
-            <h3>전기요금을 줄이는 방식</h3>
-          </div>
-          <ul>
-            <li><b>목적</b><span>사업장 전기요금 절감</span></li>
-            <li><b>전력 활용</b><span>낮에 생산한 전력을 사업장에서 직접 사용하고, 남는 전력은 상계거래로 차감</span></li>
-            <li><b>적합 대상</b><span>전력 사용량이 많은 공장·창고·상업건물</span></li>
-            <li><b>지원 제도</b><span>한국에너지공단 건물지원사업(보조금), 신재생에너지 금융지원</span></li>
-            <li><b>확인 사항</b><span>전기 계약종, 낮 시간대 전력 사용 패턴</span></li>
-          </ul>
+      <div class="block" id="types">
+        <div class="sec-head">
+          <div class="sec-eyebrow">Compare</div>
+          <h2 class="sec-title">자가소비형 vs 발전사업(매전)형</h2>
+          <p class="sec-desc">같은 지붕이라도 전기요금을 줄일지, 발전 수익을 낼지에 따라 설계와 자금 구조가 달라집니다.</p>
         </div>
-        <div class="compare-col">
-          <div class="compare-head">
-            <span class="compare-tag alt">발전사업(매전)형</span>
-            <h3>발전 수익을 내는 방식</h3>
+        <div class="compare">
+          <div class="compare-col">
+            <div class="compare-head">
+              <span class="compare-tag">자가소비형</span>
+              <h3>전기요금을 줄이는 방식</h3>
+            </div>
+            <ul>
+              <li><b>목적</b><span>사업장 전기요금 절감</span></li>
+              <li><b>전력 활용</b><span>낮에 생산한 전력을 사업장에서 직접 사용하고, 남는 전력은 상계거래로 차감</span></li>
+              <li><b>적합 대상</b><span>전력 사용량이 많은 공장·창고·상업건물</span></li>
+              <li><b>지원 제도</b><span>한국에너지공단 건물지원사업(보조금), 신재생에너지 금융지원</span></li>
+              <li><b>확인 사항</b><span>전기 계약종, 낮 시간대 전력 사용 패턴</span></li>
+            </ul>
           </div>
-          <ul>
-            <li><b>목적</b><span>발전 수익 창출</span></li>
-            <li><b>전력 활용</b><span>생산한 전력을 한국전력에 판매해 수익(SMP·REC)을 받음 · 발전사업 허가 필요</span></li>
-            <li><b>적합 대상</b><span>지붕 여유가 큰 공장·창고·축사, 부지형 태양광</span></li>
-            <li><b>지원 제도</b><span>신재생에너지 금융지원(장기 저리 융자), 서울보증보험 협력 금융</span></li>
-            <li><b>확인 사항</b><span>한전 계통연계 가능 용량(선로 여유), 인허가 요건</span></li>
-          </ul>
+          <div class="compare-col">
+            <div class="compare-head">
+              <span class="compare-tag alt">발전사업(매전)형</span>
+              <h3>발전 수익을 내는 방식</h3>
+            </div>
+            <ul>
+              <li><b>목적</b><span>발전 수익 창출</span></li>
+              <li><b>전력 활용</b><span>생산한 전력을 한국전력에 판매해 수익(SMP·REC)을 받음 · 발전사업 허가 필요</span></li>
+              <li><b>적합 대상</b><span>지붕 여유가 큰 공장·창고·축사, 부지형 태양광</span></li>
+              <li><b>지원 제도</b><span>신재생에너지 금융지원(장기 저리 융자), 서울보증보험 협력 금융</span></li>
+              <li><b>확인 사항</b><span>한전 계통연계 가능 용량(선로 여유), 인허가 요건</span></li>
+            </ul>
+          </div>
         </div>
+        <p class="compare-note">※ 같은 지붕이라도 전기 계약종과 선로 상황에 따라 유리한 방식이 달라집니다. 현장을 검토한 뒤 가장 적합한 방향을 제안해 드립니다.</p>
       </div>
-      <p class="compare-note">※ 같은 지붕이라도 전기 계약종과 선로 상황에 따라 유리한 방식이 달라집니다. 현장을 검토한 뒤 가장 적합한 방향을 제안해 드립니다.</p>
+
+      <div class="block" id="process">
+        <div class="sec-head">
+          <div class="sec-eyebrow">Process</div>
+          <h2 class="sec-title">상담부터 준공까지, 5단계 진행 절차</h2>
+          <p class="sec-desc">어느 단계에서 무엇을 확인하고 준비해야 하는지 미리 알려드립니다.</p>
+        </div>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num">1</span>
+            <h3>현장·지붕·선로 타당성 검토</h3>
+            <p>지붕 구조·면적·방향과 음영, 한전 선로 용량을 확인해 설치 가능 용량과 예상 사업성을 검토합니다.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">2</span>
+            <h3>인허가 및 계약</h3>
+            <p>발전사업 허가·개발행위 등 인허가 절차를 진행하고, 공사 범위와 조건을 정해 계약합니다.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">3</span>
+            <h3>에너지공단·서울보증보험 자금 설계</h3>
+            <p>한국에너지공단 정책자금(건물지원·융자지원)과 서울보증보험 협력 금융을 조합해 초기 자본 부담을 낮춥니다.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">4</span>
+            <h3>안전 구조물·모듈 책임 시공</h3>
+            <p>구조 검토에 맞춘 철골 가대와 보강재, 방수 마감 위에 모듈을 설치합니다. 현장 안전과 품질을 책임집니다.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">5</span>
+            <h3>사용전검사 및 사후관리</h3>
+            <p>한국전기안전공사 사용전검사를 마치면 발전을 시작합니다. 준공 후에도 발전량 모니터링과 사후관리를 이어갑니다.</p>
+          </li>
+        </ol>
+      </div>
     </section>
 
-    <section>
-      <div class="sec-head">
-        <div class="sec-eyebrow">N · A · T · U · R · E</div>
-        <h2 class="sec-title">우리가 지키는 여섯 가지 약속</h2>
-      </div>
-      <div class="nature-grid">
-        <div class="nature-pill"><strong>N</strong><b>Nature</b><span>자연</span></div>
-        <div class="nature-pill"><strong>A</strong><b>Amazing</b><span>놀라운</span></div>
-        <div class="nature-pill"><strong>T</strong><b>Trust</b><span>신뢰</span></div>
-        <div class="nature-pill"><strong>U</strong><b>Unity</b><span>화합</span></div>
-        <div class="nature-pill"><strong>R</strong><b>Renewal</b><span>새로움</span></div>
-        <div class="nature-pill"><strong>E</strong><b>Expansion</b><span>확장</span></div>
-      </div>
-    </section>
-
-    <section id="estimator">
+    <!-- 간편진단 -->
+    <section class="view" id="view-estimator" data-view="estimator" aria-label="간편진단" hidden>
       <div class="sec-head">
         <div class="sec-eyebrow">Quick Check</div>
         <h2 class="sec-title">우리 건물 지붕 태양광 간편 진단</h2>
@@ -974,7 +1322,7 @@
 
         <div style="font-size:13px;font-weight:700;color:var(--text-muted)">2. 활용 가능한 지붕·옥상 면적</div>
         <div class="range-row">
-          <input type="range" id="areaRange" min="50" max="1000" step="10" value="200">
+          <input type="range" id="areaRange" min="50" max="1000" step="10" value="200" aria-label="활용 가능한 지붕 면적">
           <div class="range-val" id="areaText">200평</div>
         </div>
 
@@ -1003,7 +1351,8 @@
       </div>
     </section>
 
-    <section id="cases">
+    <!-- 시공사례 -->
+    <section class="view" id="view-cases" data-view="cases" aria-label="시공사례" hidden>
       <div class="sec-head">
         <div class="sec-eyebrow">Portfolio</div>
         <h2 class="sec-title">시공 사진 갤러리</h2>
@@ -1077,12 +1426,18 @@
       </div>
     </section>
 
-    <section id="contact">
+    <!-- 상담문의 -->
+    <section class="view" id="view-contact" data-view="contact" aria-label="상담문의" hidden>
+      <div class="sec-head">
+        <div class="sec-eyebrow">Contact</div>
+        <h2 class="sec-title">상담문의</h2>
+        <p class="sec-desc">부지·지붕 주소와 전기 계약종을 알려주시면 지원사업 해당 여부와 예상 사업성을 친절하게 안내해 드립니다.</p>
+      </div>
       <div class="contact-card">
         <div>
           <div style="font-size:12px;font-weight:700;opacity:0.8;margin-bottom:4px">CONTACT US</div>
           <h2 style="margin:0 0 8px;font-size:24px;font-weight:800">맞춤 태양광 상담이 필요하신가요?</h2>
-          <p style="margin:0 0 16px;font-size:14px;opacity:0.9">부지·지붕 주소와 전기 계약종을 알려주시면 지원사업 해당 여부와 예상 사업성을 친절하게 안내해 드립니다.</p>
+          <p style="margin:0 0 16px;font-size:14px;opacity:0.92">전화 한 통이면 충분합니다. 태양광 20년 실무 경험의 대표·경영진이 직접 응대합니다.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="tel:02-852-8471">📞 02-852-8471 바로 걸기</a>
             <a class="btn btn-ghost" href="mailto:nakwonesther@naver.com">✉️ 이메일 문의</a>
@@ -1184,6 +1539,73 @@
     });
 
     render();
+  </script>
+
+  <script>
+    (function () {
+      const VIEWS = ["home", "about", "solutions", "estimator", "cases", "contact"];
+      const ALIASES = {
+        home: "home",
+        about: "about", why: "about", leadership: "about", nature: "about",
+        solutions: "solutions", process: "solutions", types: "solutions",
+        estimator: "estimator",
+        cases: "cases",
+        contact: "contact"
+      };
+      const views = Array.from(document.querySelectorAll(".view"));
+      const tabs = Array.from(document.querySelectorAll(".tab"));
+      const tabbar = document.getElementById("tabbar");
+      let current = null;
+
+      function viewFromHash() {
+        let h = "";
+        try { h = decodeURIComponent(location.hash.replace(/^#/, "")).trim().toLowerCase(); } catch (e) { h = ""; }
+        return ALIASES[h] || "home";
+      }
+
+      function centerTab(name) {
+        const tab = tabs.find(t => t.dataset.view === name);
+        if (!tab || !tabbar) return;
+        const target = tab.offsetLeft - (tabbar.clientWidth - tab.offsetWidth) / 2;
+        const max = tabbar.scrollWidth - tabbar.clientWidth;
+        const left = Math.max(0, Math.min(max, target));
+        if (typeof tabbar.scrollTo === "function") tabbar.scrollTo({ left: left, behavior: "smooth" });
+        else tabbar.scrollLeft = left;
+      }
+
+      function showView(name, opts) {
+        opts = opts || {};
+        if (VIEWS.indexOf(name) === -1) name = "home";
+        current = name;
+        views.forEach(v => { v.hidden = v.dataset.view !== name; });
+        tabs.forEach(t => {
+          if (t.dataset.view === name) t.setAttribute("aria-current", "true");
+          else t.removeAttribute("aria-current");
+        });
+        if (opts.scroll !== false) window.scrollTo(0, 0);
+        centerTab(name);
+      }
+
+      window.addEventListener("hashchange", () => {
+        showView(viewFromHash(), { scroll: true });
+      });
+
+      tabs.forEach(tab => {
+        tab.addEventListener("click", () => {
+          const name = tab.dataset.view;
+          if (current === name && viewFromHash() === name) {
+            window.scrollTo(0, 0);
+          }
+        });
+      });
+
+      // Back/forward cache restore: re-sync the visible view with the hash
+      window.addEventListener("pageshow", (e) => {
+        if (e.persisted) showView(viewFromHash(), { scroll: false });
+      });
+
+      showView(viewFromHash(), { scroll: false });
+    })();
   </script>
 
   <script>
