@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>네이처에너지솔루션</title>
+  <meta name="description" content="네이처에너지솔루션 — 공장·창고·축사·주택 지붕 태양광 설비, 인허가·시공·에너지공단 정책자금·서울보증보험 연계 원스톱 솔루션. 상담 02-852-8471">
   <style>
     :root {
       --bg: #f6f8f6;
@@ -16,6 +17,8 @@
       --brand-deep: #0e4a27;
       --brand-light: #e5f3ea;
       --accent: #d98a16;
+      --accent-ink: #8a5200;
+      --accent-soft: #fbf0dc;
       --shadow: 0 8px 24px rgba(14, 74, 39, 0.08);
       --radius: 16px;
     }
@@ -32,6 +35,8 @@
         --brand-deep: #1b6e3c;
         --brand-light: #1a3324;
         --accent: #f5b041;
+        --accent-ink: #f5c06a;
+        --accent-soft: #3a2c12;
         --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
       }
     }
@@ -84,8 +89,8 @@
     }
     .nav-links {
       display: none;
-      gap: 20px;
-      font-size: 14px;
+      gap: 16px;
+      font-size: 13.5px;
       font-weight: 600;
       color: var(--text-muted);
     }
@@ -103,7 +108,7 @@
       white-space: nowrap;
     }
 
-    @media (min-width: 760px) {
+    @media (min-width: 900px) {
       .nav-links { display: flex; }
     }
 
@@ -256,6 +261,153 @@
       color: var(--text-muted);
     }
 
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 860px) {
+      .about-grid { grid-template-columns: 1.15fr 0.85fr; align-items: start; }
+    }
+    .about-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .about-card p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.75; }
+    .about-card p:last-child { margin-bottom: 0; }
+    .about-card strong { color: var(--brand); font-weight: 800; }
+
+    .profile {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 6px 20px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .profile > div {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+    .profile > div:last-child { border-bottom: none; }
+    .profile dt { color: var(--text-muted); font-weight: 700; font-size: 12.5px; padding-top: 1px; }
+    .profile dd { margin: 0; font-weight: 600; }
+
+    /* Process steps */
+    .steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      counter-reset: step;
+    }
+    @media (min-width: 900px) {
+      .steps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+    }
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px 16px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      column-gap: 10px;
+      align-items: start;
+    }
+    @media (min-width: 900px) {
+      .step { grid-template-columns: 1fr; }
+    }
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: var(--brand);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+    }
+    .step h3 {
+      margin: 2px 0 0;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+    .step p {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      grid-column: 2;
+    }
+    @media (min-width: 900px) {
+      .step h3 { margin-top: 12px; }
+      .step p { grid-column: 1; }
+    }
+
+    /* Compare */
+    .compare {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 720px) {
+      .compare { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .compare-col {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .compare-head { margin-bottom: 10px; }
+    .compare-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--brand-light);
+      color: var(--brand);
+    }
+    .compare-tag.alt { background: var(--accent-soft); color: var(--accent-ink); }
+    .compare-col h3 { margin: 8px 0 0; font-size: 18px; font-weight: 800; }
+    .compare-col ul { list-style: none; margin: 0; padding: 0; }
+    .compare-col li {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 10px;
+      padding: 10px 0;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+    .compare-col li b { color: var(--text-muted); font-weight: 700; font-size: 12.5px; padding-top: 1px; }
+    .compare-note {
+      margin: 12px 0 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
     /* NATURE Values */
     .nature-grid {
       display: grid;
@@ -353,23 +505,183 @@
     .stat-num { font-size: 20px; font-weight: 800; color: var(--brand); margin-top: 2px; }
     .stat-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
 
-    /* Cases */
-    .case-card {
+    /* Gallery */
+    .gallery-group { margin-top: 22px; }
+    .gallery-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .gallery-title::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--brand);
+      flex: none;
+    }
+    .gallery-count {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brand);
+      background: var(--brand-light);
+      padding: 1px 8px;
+      border-radius: 999px;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 560px) {
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 900px) {
+      .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (min-width: 560px) {
+      .gallery-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 720px; }
+    }
+
+    .shot {
+      appearance: none;
+      -webkit-appearance: none;
+      display: flex;
+      flex-direction: column;
+      margin: 0;
+      padding: 0;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
       box-shadow: var(--shadow);
+      cursor: zoom-in;
+      font: inherit;
+      color: inherit;
+      text-align: left;
+      min-width: 0;
+      transition: transform 0.12s ease;
     }
-    .case-card img {
-      width: 100%;
-      height: 190px;
-      object-fit: cover;
+    .shot:active { transform: scale(0.99); }
+    .shot:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+    .shot-img { position: relative; display: block; overflow: hidden; background: var(--surface-soft); }
+    .shot img {
       display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      transition: transform 0.25s ease;
     }
-    .case-body { padding: 14px 16px; }
-    .case-body h4 { margin: 0 0 4px; font-size: 15px; font-weight: 800; }
-    .case-body p { margin: 0; font-size: 13px; color: var(--text-muted); }
+    .shot.tall img { aspect-ratio: 3 / 4; }
+    .shot:hover img { transform: scale(1.04); }
+    .shot-zoom {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      background: rgba(8, 24, 14, 0.64);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+    .shot-cap { display: block; padding: 10px 12px 12px; }
+    .shot-cap strong { display: block; font-size: 13.5px; font-weight: 800; line-height: 1.35; }
+    .shot-cap .shot-desc {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-top: 3px;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    @media (max-width: 480px) {
+      .shot-cap .shot-desc { display: none; }
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 58px 56px 20px;
+    }
+    .lightbox[hidden] { display: none; }
+    .lb-backdrop { position: absolute; inset: 0; background: rgba(6, 18, 11, 0.94); }
+    .lb-figure {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      max-width: 100%;
+      max-height: 100%;
+      min-width: 0;
+    }
+    .lb-figure img {
+      display: block;
+      max-width: 100%;
+      max-height: calc(100vh - 230px);
+      max-height: calc(100dvh - 230px);
+      width: auto;
+      height: auto;
+      border-radius: 12px;
+      object-fit: contain;
+      background: #0b1a10;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+    }
+    .lb-figure figcaption { color: #fff; text-align: center; max-width: 640px; padding: 0 4px; }
+    .lb-count {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.72);
+      letter-spacing: 0.06em;
+    }
+    .lb-title { margin: 4px 0 4px; font-size: 17px; font-weight: 800; }
+    .lb-desc { margin: 0; font-size: 13px; line-height: 1.5; color: rgba(255, 255, 255, 0.84); }
+    .lb-btn {
+      position: absolute;
+      z-index: 2;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lb-btn:active { background: rgba(255, 255, 255, 0.32); }
+    .lb-close { top: max(10px, env(safe-area-inset-top)); right: 10px; font-size: 18px; }
+    .lb-prev { left: 8px; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 8px; top: 50%; transform: translateY(-50%); }
+    @media (max-width: 600px) {
+      .lightbox { padding: 54px 12px 74px; }
+      .lb-prev { left: 14px; top: auto; bottom: max(14px, env(safe-area-inset-bottom)); transform: none; }
+      .lb-next { right: 14px; top: auto; bottom: max(14px, env(safe-area-inset-bottom)); transform: none; }
+      .lb-figure img {
+        max-height: calc(100vh - 280px);
+        max-height: calc(100dvh - 280px);
+      }
+      .lb-title { font-size: 15px; }
+      .lb-desc { font-size: 12.5px; }
+    }
 
     /* Contact & Footer */
     .contact-card {
@@ -395,10 +707,33 @@
     }
     .contact-list li { display: flex; gap: 8px; align-items: flex-start; }
     .contact-list span.lbl {
-      min-width: 58px;
+      min-width: 60px;
       color: rgba(255, 255, 255, 0.72);
       font-weight: 600;
+      flex: none;
     }
+    .contact-list a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+
+    .site-footer {
+      margin-top: 40px;
+      padding: 22px 0 4px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--brand);
+    }
+    .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+    .site-footer a { color: var(--brand); font-weight: 700; }
+    .site-footer .footer-copy { font-size: 12px; opacity: 0.85; }
 
     /* Mobile sticky bar */
     .mobile-bar {
@@ -433,9 +768,11 @@
         <span>네이처에너지솔루션</span>
       </div>
       <nav class="nav-links">
+        <a href="#about">회사소개</a>
         <a href="#solutions">사업분야</a>
+        <a href="#process">진행절차</a>
+        <a href="#cases">시공사진</a>
         <a href="#estimator">간편진단</a>
-        <a href="#cases">시공사례</a>
         <a href="#contact">상담문의</a>
       </nav>
       <a class="top-cta" href="tel:02-852-8471">📞 02-852-8471</a>
@@ -452,6 +789,58 @@
         <div class="hero-actions">
           <a class="btn btn-primary" href="tel:02-852-8471">📞 전화 상담 (02-852-8471)</a>
           <a class="btn btn-ghost" href="#estimator">⚡ 설치 가능 용량 확인하기</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="sec-head">
+        <div class="sec-eyebrow">About Us</div>
+        <h2 class="sec-title">네이처에너지솔루션을 소개합니다</h2>
+        <p class="sec-desc">업태 건설업 · 종목 태양광발전소 시설 및 주택용태양광설비 — 태양광발전설비를 전문으로 하는 건설 사업체입니다.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-card">
+          <p>네이처에너지솔루션은 <strong>태양광발전소 시설 및 주택용태양광설비</strong>를 전문으로 하는 태양광 건설 사업체입니다. 공장·창고·축사·물류센터의 지붕과 주택 옥상에 태양광발전 설비를 설치하고, 사업을 시작하기 전에 필요한 인허가와 자금 조달까지 함께 설계합니다.</p>
+          <p>착공 전에는 지붕의 구조와 면적, 경사와 음영, 한전 선로 용량을 먼저 확인해 실제로 설치할 수 있는 용량과 사업성을 가늠합니다. 발전사업 허가 등 인허가와 계약, 한국에너지공단 정책자금과 서울보증보험 협력 금융, 철골 구조물과 모듈 시공, 사용전검사와 사후관리까지 — 사업주가 일일이 발품 팔지 않아도 되도록 <strong>실무 중심의 원스톱 솔루션</strong>으로 진행합니다.</p>
+        </div>
+        <dl class="profile">
+          <div><dt>상호</dt><dd>네이처에너지솔루션</dd></div>
+          <div><dt>업태</dt><dd>건설업</dd></div>
+          <div><dt>종목</dt><dd>태양광발전소 시설 및 주택용태양광설비</dd></div>
+          <div><dt>사업 분야</dt><dd>공장·창고·축사·물류센터 지붕 태양광, 주택용 태양광, 발전사업 인허가</dd></div>
+          <div><dt>사무실</dt><dd>서울시 금천구 가산디지털2로 53 한라시그마밸리 4층 401호</dd></div>
+          <div><dt>대표 전화</dt><dd>02-852-8471</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="why">
+      <div class="sec-head">
+        <div class="sec-eyebrow">Why Nature Energy</div>
+        <h2 class="sec-title">실무 중심 원스톱 솔루션의 강점</h2>
+        <p class="sec-desc">인허가·선로 검토부터 설계·시공, 정책자금 연계까지 한 곳에서 책임지고 진행합니다.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-icon">📐</div>
+          <h3>현장·지붕·선로 사전 검토</h3>
+          <p>지붕 구조와 면적·경사, 음영, 한전 선로 용량을 먼저 따져 실제 설치 가능한 용량과 사업성을 솔직하게 안내합니다.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📑</div>
+          <h3>인허가·계약 실무 대행</h3>
+          <p>발전사업 허가, 개발행위 허가 등 까다로운 인허가 절차를 대행하고 공사 계약 조건을 명확히 정리합니다.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🛠️</div>
+          <h3>안전 구조물·모듈 책임 시공</h3>
+          <p>풍압과 적설을 견디는 철골 가대와 보강 구조, 누수를 막는 방수 마감까지 안전 기준에 맞춰 책임 시공합니다.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">✅</div>
+          <h3>사용전검사·사후관리</h3>
+          <p>한국전기안전공사 사용전검사에 대응해 발전을 시작하고, 준공 후에도 모니터링과 유지·보수를 함께 챙깁니다.</p>
         </div>
       </div>
     </section>
@@ -479,6 +868,78 @@
           <p>한국에너지공단 건물지원사업(지붕 위 자가소비형 보조금) 및 재생에너지 금융지원(장기 저리 융자) 요건을 맞춤 안내합니다.</p>
         </div>
       </div>
+    </section>
+
+    <section id="process">
+      <div class="sec-head">
+        <div class="sec-eyebrow">Process</div>
+        <h2 class="sec-title">상담부터 준공까지, 5단계 진행 절차</h2>
+        <p class="sec-desc">어느 단계에서 무엇을 확인하고 준비해야 하는지 미리 알려드립니다.</p>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <span class="step-num">1</span>
+          <h3>현장·지붕·선로 타당성 검토</h3>
+          <p>지붕 구조·면적·방향과 음영, 한전 선로 용량을 확인해 설치 가능 용량과 예상 사업성을 검토합니다.</p>
+        </li>
+        <li class="step">
+          <span class="step-num">2</span>
+          <h3>인허가 및 계약</h3>
+          <p>발전사업 허가·개발행위 등 인허가 절차를 진행하고, 공사 범위와 조건을 정해 계약합니다.</p>
+        </li>
+        <li class="step">
+          <span class="step-num">3</span>
+          <h3>에너지공단·서울보증보험 자금 설계</h3>
+          <p>한국에너지공단 정책자금(건물지원·융자지원)과 서울보증보험 협력 금융을 조합해 초기 자본 부담을 낮춥니다.</p>
+        </li>
+        <li class="step">
+          <span class="step-num">4</span>
+          <h3>안전 구조물·모듈 책임 시공</h3>
+          <p>구조 검토에 맞춘 철골 가대와 보강재, 방수 마감 위에 모듈을 설치합니다. 현장 안전과 품질을 책임집니다.</p>
+        </li>
+        <li class="step">
+          <span class="step-num">5</span>
+          <h3>사용전검사 및 사후관리</h3>
+          <p>한국전기안전공사 사용전검사를 마치면 발전을 시작합니다. 준공 후에도 발전량 모니터링과 사후관리를 이어갑니다.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="types">
+      <div class="sec-head">
+        <div class="sec-eyebrow">Compare</div>
+        <h2 class="sec-title">자가소비형 vs 발전사업(매전)형</h2>
+        <p class="sec-desc">같은 지붕이라도 전기요금을 줄일지, 발전 수익을 낼지에 따라 설계와 자금 구조가 달라집니다.</p>
+      </div>
+      <div class="compare">
+        <div class="compare-col">
+          <div class="compare-head">
+            <span class="compare-tag">자가소비형</span>
+            <h3>전기요금을 줄이는 방식</h3>
+          </div>
+          <ul>
+            <li><b>목적</b><span>사업장 전기요금 절감</span></li>
+            <li><b>전력 활용</b><span>낮에 생산한 전력을 사업장에서 직접 사용하고, 남는 전력은 상계거래로 차감</span></li>
+            <li><b>적합 대상</b><span>전력 사용량이 많은 공장·창고·상업건물</span></li>
+            <li><b>지원 제도</b><span>한국에너지공단 건물지원사업(보조금), 신재생에너지 금융지원</span></li>
+            <li><b>확인 사항</b><span>전기 계약종, 낮 시간대 전력 사용 패턴</span></li>
+          </ul>
+        </div>
+        <div class="compare-col">
+          <div class="compare-head">
+            <span class="compare-tag alt">발전사업(매전)형</span>
+            <h3>발전 수익을 내는 방식</h3>
+          </div>
+          <ul>
+            <li><b>목적</b><span>발전 수익 창출</span></li>
+            <li><b>전력 활용</b><span>생산한 전력을 한국전력에 판매해 수익(SMP·REC)을 받음 · 발전사업 허가 필요</span></li>
+            <li><b>적합 대상</b><span>지붕 여유가 큰 공장·창고·축사, 부지형 태양광</span></li>
+            <li><b>지원 제도</b><span>신재생에너지 금융지원(장기 저리 융자), 서울보증보험 협력 금융</span></li>
+            <li><b>확인 사항</b><span>한전 계통연계 가능 용량(선로 여유), 인허가 요건</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="compare-note">※ 같은 지붕이라도 전기 계약종과 선로 상황에 따라 유리한 방식이 달라집니다. 현장을 검토한 뒤 가장 적합한 방향을 제안해 드립니다.</p>
     </section>
 
     <section>
@@ -545,31 +1006,74 @@
     <section id="cases">
       <div class="sec-head">
         <div class="sec-eyebrow">Portfolio</div>
-        <h2 class="sec-title">지붕형 태양광 시공 현장</h2>
-        <p class="sec-desc">공장 옥상 구조물부터 건물 지붕형 패널 시공까지 현장에 맞춰 안전하게 설치합니다.</p>
+        <h2 class="sec-title">시공 사진 갤러리</h2>
+        <p class="sec-desc">드론 항공 전경부터 지붕 구조물·모듈 시공, 수전설비·계량기까지 현장의 과정을 담았습니다. 사진을 누르면 크게 볼 수 있습니다.</p>
       </div>
-      <div class="grid-3">
-        <article class="case-card">
-          <img src="case-factory.jpg" alt="공장 지붕 대용량 태양광 전경">
-          <div class="case-body">
-            <h4>공장 지붕 대용량 태양광 전경</h4>
-            <p>산업시설 옥상 구조 안전 검토 후 맞춤형 철골 가대 및 대용량 모듈 설치</p>
-          </div>
-        </article>
-        <article class="case-card">
-          <img src="case-canopy-1.jpg" alt="산업시설 지붕형 고효율 모듈 배열">
-          <div class="case-body">
-            <h4>산업시설 지붕형 모듈 배열 시공</h4>
-            <p>일조량과 지붕 경사를 반영해 음영 손실 없이 촘촘하게 배치한 발전 설비</p>
-          </div>
-        </article>
-        <article class="case-card">
-          <img src="case-canopy-2.jpg" alt="다동 공장 옥상 맞춤형 태양광 설치">
-          <div class="case-body">
-            <h4>다동 공장 옥상 맞춤형 태양광 설치</h4>
-            <p>건물별 지붕 면적과 전력 계약종을 고려한 최적 용량 설계 및 준공</p>
-          </div>
-        </article>
+
+      <div class="gallery-group">
+        <h3 class="gallery-title">드론 항공 전경 <span class="gallery-count">5장</span></h3>
+        <div class="gallery-grid">
+          <button type="button" class="shot" data-title="공장 지붕 대용량 태양광 전경" data-desc="산업시설 옥상 구조 안전 검토 후 맞춤형 철골 가대 및 대용량 모듈 설치" aria-label="공장 지붕 대용량 태양광 전경 크게 보기">
+            <span class="shot-img"><img src="case-factory.jpg" alt="공장 지붕 대용량 태양광 전경" loading="lazy" width="1400" height="787"><span class="shot-zoom">🔍 크게 보기</span></span>
+            <span class="shot-cap"><strong>공장 지붕 대용량 태양광 전경</strong><span class="shot-desc">산업시설 옥상 구조 안전 검토 후 맞춤형 철골 가대 및 대용량 모듈 설치</span></span>
+          </button>
+          <button type="button" class="shot" data-title="산업시설 지붕형 모듈 배열 시공" data-desc="일조량과 지붕 경사를 반영해 음영 손실 없이 촘촘하게 배치한 발전 설비" aria-label="산업시설 지붕형 모듈 배열 시공 크게 보기">
+            <span class="shot-img"><img src="case-canopy-1.jpg" alt="산업시설 지붕형 고효율 모듈 배열" loading="lazy" width="1400" height="787"><span class="shot-zoom">🔍 크게 보기</span></span>
+            <span class="shot-cap"><strong>산업시설 지붕형 모듈 배열 시공</strong><span class="shot-desc">일조량과 지붕 경사를 반영해 음영 손실 없이 촘촘하게 배치한 발전 설비</span></span>
+          </button>
+          <button type="button" class="shot" data-title="다동 공장 옥상 맞춤형 태양광 설치" data-desc="건물별 지붕 면적과 전력 계약종을 고려한 최적 용량 설계 및 준공" aria-label="다동 공장 옥상 맞춤형 태양광 설치 크게 보기">
+            <span class="shot-img"><img src="case-canopy-2.jpg" alt="다동 공장 옥상 맞춤형 태양광 설치" loading="lazy" width="1400" height="787"><span class="shot-zoom">🔍 크게 보기</span></span>
+            <span class="shot-cap"><strong>다동 공장 옥상 맞춤형 태양광 설치</strong><span class="shot-desc">건물별 지붕 면적과 전력 계약종을 고려한 최적 용량 설계 및 준공</span></span>
+          </button>
+          <button type="button" class="shot" data-title="산업단지 지붕 태양광 항공 전경" data-desc="여러 동 공장 지붕에 나누어 설치한 지붕형 태양광 배열을 상공에서 내려다본 모습" aria-label="산업단지 지붕 태양광 항공 전경 크게 보기">
+            <span class="shot-img"><img src="drone-industrial.jpg" alt="산업단지 지붕 태양광 항공 전경" loading="lazy" width="1200" height="900"><span class="shot-zoom">🔍 크게 보기</span></span>
+            <span class="shot-cap"><strong>산업단지 지붕 태양광 항공 전경</strong><span class="shot-desc">여러 동 공장 지붕에 나누어 설치한 지붕형 태양광 배열을 상공에서 내려다본 모습</span></span>
+          </button>
+          <button type="button" class="shot" data-title="축사 지붕 태양광 항공 전경" data-desc="축사 지붕마다 철골 구조물을 세워 모듈을 배치한 모습. 여름철 지붕 복사열을 줄이는 단열 효과도 함께 기대할 수 있습니다." aria-label="축사 지붕 태양광 항공 전경 크게 보기">
+            <span class="shot-img"><img src="drone-livestock.jpg" alt="축사 지붕 태양광 항공 전경" loading="lazy" width="1200" height="900"><span class="shot-zoom">🔍 크게 보기</span></span>
+            <span class="shot-cap"><strong>축사 지붕 태양광 항공 전경</strong><span class="shot-desc">축사 지붕마다 철골 구조물을 세워 모듈을 배치한 모습. 여름철 지붕 복사열을 줄이는 단열 효과도 함께 기대할 수 있습니다.</span></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="gallery-group">
+        <h3 class="gallery-title">지붕 구조물·모듈 시공 <span class="gallery-count">5장</span></h3>
+        <div class="gallery-grid">
+          <button type="button" class="shot" data-title="지붕 위 철골 거치대 설치" data-desc="징크 지붕 이음매를 전용 클램프로 물어 일자형 철골 거치대를 고정한 모습. 지붕을 덜어내지 않아 손상과 누수 부담을 줄입니다." aria-label="지붕 위 철골 거치대 설치 크게 보기">
+            <span class="shot-img"><img src="frame-rail.jpg" alt="징크 지붕 위에 설치한 일자형 철골 거치대" loading="lazy" width="1200" height="900"><span class="shot-zoom">🔍 크게 보기</span></span>
+            <span class="shot-cap"><strong>지붕 위 철골 거치대 설치</strong><span class="shot-desc">징크 지붕 이음매를 전용 클램프로 물어 일자형 철골 거치대를 고정한 모습. 지붕을 덜어내지 않아 손상과 누수 부담을 줄입니다.</span></span>
+          </button>
+          <button type="button" class="shot" data-title="X자 가새로 보강한 철골 골조" data-desc="기둥과 보를 잇는 X자 가새로 보강해 풍압과 적설에 견디는 거치 골조를 만듭니다." aria-label="X자 가새로 보강한 철골 골조 크게 보기">
+            <span class="shot-img"><img src="frame-brace.jpg" alt="X자 가새로 보강한 철골 골조" loading="lazy" width="1200" height="900"><span class="shot-zoom">🔍 크게 보기</span></span>
+            <span class="shot-cap"><strong>X자 가새로 보강한 철골 골조</strong><span class="shot-desc">기둥과 보를 잇는 X자 가새로 보강해 풍압과 적설에 견디는 거치 골조를 만듭니다.</span></span>
+          </button>
+          <button type="button" class="shot" data-title="모듈을 올린 거치 구조물" data-desc="철골 구조물 위에 모듈을 얹어 상부와 하부가 한 몸으로 맞물린 시공 단계" aria-label="모듈을 올린 거치 구조물 크게 보기">
+            <span class="shot-img"><img src="structure-module.jpg" alt="모듈을 올린 거치 구조물" loading="lazy" width="1200" height="900"><span class="shot-zoom">🔍 크게 보기</span></span>
+            <span class="shot-cap"><strong>모듈을 올린 거치 구조물</strong><span class="shot-desc">철골 구조물 위에 모듈을 얹어 상부와 하부가 한 몸으로 맞물린 시공 단계</span></span>
+          </button>
+          <button type="button" class="shot" data-title="모듈 하부 구조와 배선" data-desc="모듈 아래에서 올려다본 구조와 커넥터 배선. 간섭과 처짐 없이 정리된 모습을 확인할 수 있습니다." aria-label="모듈 하부 구조와 배선 크게 보기">
+            <span class="shot-img"><img src="module-under.jpg" alt="모듈 아래에서 본 구조와 배선" loading="lazy" width="1200" height="900"><span class="shot-zoom">🔍 크게 보기</span></span>
+            <span class="shot-cap"><strong>모듈 하부 구조와 배선</strong><span class="shot-desc">모듈 아래에서 올려다본 구조와 커넥터 배선. 간섭과 처짐 없이 정리된 모습을 확인할 수 있습니다.</span></span>
+          </button>
+          <button type="button" class="shot" data-title="모듈 체결부 디테일" data-desc="미드클램프로 모듈과 거치대를 단단히 물린 접합부. 바람에 흔들리지 않도록 규정 토크로 체결합니다." aria-label="모듈 체결부 디테일 크게 보기">
+            <span class="shot-img"><img src="module-clamp.jpg" alt="미드클램프로 모듈을 체결한 접합부" loading="lazy" width="1200" height="900"><span class="shot-zoom">🔍 크게 보기</span></span>
+            <span class="shot-cap"><strong>모듈 체결부 디테일</strong><span class="shot-desc">미드클램프로 모듈과 거치대를 단단히 물린 접합부. 바람에 흔들리지 않도록 규정 토크로 체결합니다.</span></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="gallery-group">
+        <h3 class="gallery-title">수전설비·계량기 <span class="gallery-count">2장</span></h3>
+        <div class="gallery-grid cols-2">
+          <button type="button" class="shot tall" data-title="수전설비(배전반)" data-desc="태양광에서 만든 전력을 한전 계통으로 보내기 전 거치는 수전설비. 차단기와 계기 상태를 꼼꼼히 점검합니다." aria-label="수전설비 배전반 크게 보기">
+            <span class="shot-img"><img src="power-panel.jpg" alt="수전설비 배전반" loading="lazy" width="900" height="1200"><span class="shot-zoom">🔍 크게 보기</span></span>
+            <span class="shot-cap"><strong>수전설비(배전반)</strong><span class="shot-desc">태양광에서 만든 전력을 한전 계통으로 보내기 전 거치는 수전설비. 차단기와 계기 상태를 꼼꼼히 점검합니다.</span></span>
+          </button>
+          <button type="button" class="shot tall" data-title="전력량계(계량기)" data-desc="발전량과 사용량을 계측하는 전자식 전력량계. 자가소비형 상계거래와 발전사업 매전 모두 이 계량기의 검침으로 정산됩니다." aria-label="전력량계 계량기 크게 보기">
+            <span class="shot-img"><img src="meter.jpg" alt="전력량계 계량기" loading="lazy" width="900" height="1200"><span class="shot-zoom">🔍 크게 보기</span></span>
+            <span class="shot-cap"><strong>전력량계(계량기)</strong><span class="shot-desc">발전량과 사용량을 계측하는 전자식 전력량계. 자가소비형 상계거래와 발전사업 매전 모두 이 계량기의 검침으로 정산됩니다.</span></span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -581,24 +1085,59 @@
           <p style="margin:0 0 16px;font-size:14px;opacity:0.9">부지·지붕 주소와 전기 계약종을 알려주시면 지원사업 해당 여부와 예상 사업성을 친절하게 안내해 드립니다.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="tel:02-852-8471">📞 02-852-8471 바로 걸기</a>
+            <a class="btn btn-ghost" href="mailto:nakwonesther@naver.com">✉️ 이메일 문의</a>
             <a class="btn btn-ghost" href="https://blog.naver.com/nakwonesther">📝 블로그 소식 보기</a>
           </div>
         </div>
         <ul class="contact-list">
           <li><span class="lbl">회사명</span><span>네이처에너지솔루션</span></li>
-          <li><span class="lbl">전화</span><span>02-852-8471</span></li>
+          <li><span class="lbl">전화</span><span><a href="tel:02-852-8471">02-852-8471</a></span></li>
           <li><span class="lbl">팩스</span><span>0504-038-8471</span></li>
-          <li><span class="lbl">이메일</span><span>nature8471@naver.com</span></li>
-          <li><span class="lbl">홈페이지</span><span>www.natureenergy.co.kr</span></li>
+          <li><span class="lbl">이메일</span><span><a href="mailto:nakwonesther@naver.com">nakwonesther@naver.com</a></span></li>
+          <li><span class="lbl">홈페이지</span><span><a href="https://www.natureenergy.co.kr">www.natureenergy.co.kr</a></span></li>
           <li><span class="lbl">주소</span><span>서울시 금천구 가산디지털2로 53<br>한라시그마밸리 4층 401호</span></li>
         </ul>
       </div>
     </section>
+
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <svg width="22" height="22" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2.5" fill="#e8f5ec"/>
+          <circle cx="20" cy="14" r="5" fill="#d98a16"/>
+          <path d="M20 32C20 24 14 20 8 20C10 27 14 31 20 32Z" fill="currentColor"/>
+          <path d="M20 32C20 24 26 20 32 20C30 27 26 31 20 32Z" fill="#2aa85c"/>
+        </svg>
+        <span>네이처에너지솔루션</span>
+      </div>
+      <ul>
+        <li>업태 건설업 · 종목 태양광발전소 시설 및 주택용태양광설비</li>
+        <li>서울시 금천구 가산디지털2로 53 한라시그마밸리 4층 401호</li>
+        <li>전화 <a href="tel:02-852-8471">02-852-8471</a> · 팩스 0504-038-8471 · 이메일 <a href="mailto:nakwonesther@naver.com">nakwonesther@naver.com</a></li>
+        <li>홈페이지 <a href="https://www.natureenergy.co.kr">www.natureenergy.co.kr</a></li>
+      </ul>
+      <div class="footer-copy">© 네이처에너지솔루션. All rights reserved.</div>
+    </footer>
   </main>
 
   <div class="mobile-bar">
     <a class="btn btn-outline" href="https://blog.naver.com/nakwonesther">📝 블로그 보기</a>
     <a class="btn btn-primary" href="tel:02-852-8471">📞 전화 상담</a>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
+    <div class="lb-backdrop" data-lb-close></div>
+    <figure class="lb-figure">
+      <img id="lbImg" alt="">
+      <figcaption>
+        <span class="lb-count" id="lbCount"></span>
+        <h3 class="lb-title" id="lbTitle"></h3>
+        <p class="lb-desc" id="lbDesc"></p>
+      </figcaption>
+    </figure>
+    <button type="button" class="lb-btn lb-close" aria-label="사진 닫기">✕</button>
+    <button type="button" class="lb-btn lb-prev" aria-label="이전 사진">‹</button>
+    <button type="button" class="lb-btn lb-next" aria-label="다음 사진">›</button>
   </div>
 
   <script>
@@ -645,6 +1184,76 @@
     });
 
     render();
+  </script>
+
+  <script>
+    (function () {
+      const shots = Array.from(document.querySelectorAll(".shot"));
+      const lightbox = document.getElementById("lightbox");
+      if (!shots.length || !lightbox) return;
+
+      const lbImg = document.getElementById("lbImg");
+      const lbCount = document.getElementById("lbCount");
+      const lbTitle = document.getElementById("lbTitle");
+      const lbDesc = document.getElementById("lbDesc");
+      const btnClose = lightbox.querySelector(".lb-close");
+      const btnPrev = lightbox.querySelector(".lb-prev");
+      const btnNext = lightbox.querySelector(".lb-next");
+      let index = 0;
+      let lastFocus = null;
+
+      function renderShot(i) {
+        index = (i + shots.length) % shots.length;
+        const shot = shots[index];
+        const img = shot.querySelector("img");
+        lbImg.src = img.getAttribute("src");
+        lbImg.alt = img.getAttribute("alt") || "";
+        lbTitle.textContent = shot.dataset.title || "";
+        lbDesc.textContent = shot.dataset.desc || "";
+        lbCount.textContent = (index + 1) + " / " + shots.length;
+      }
+
+      function openLightbox(i) {
+        lastFocus = document.activeElement;
+        renderShot(i);
+        lightbox.hidden = false;
+        document.documentElement.style.overflow = "hidden";
+        btnClose.focus();
+      }
+
+      function closeLightbox() {
+        lightbox.hidden = true;
+        document.documentElement.style.overflow = "";
+        if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+      }
+
+      shots.forEach((shot, i) => {
+        shot.addEventListener("click", () => openLightbox(i));
+      });
+
+      btnClose.addEventListener("click", closeLightbox);
+      btnPrev.addEventListener("click", () => renderShot(index - 1));
+      btnNext.addEventListener("click", () => renderShot(index + 1));
+      lightbox.addEventListener("click", (e) => {
+        if (e.target && e.target.hasAttribute && e.target.hasAttribute("data-lb-close")) closeLightbox();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (lightbox.hidden) return;
+        if (e.key === "Escape") closeLightbox();
+        else if (e.key === "ArrowLeft") renderShot(index - 1);
+        else if (e.key === "ArrowRight") renderShot(index + 1);
+      });
+
+      let touchX = null;
+      lightbox.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+      lightbox.addEventListener("touchend", (e) => {
+        if (touchX === null) return;
+        const dx = e.changedTouches[0].clientX - touchX;
+        touchX = null;
+        if (Math.abs(dx) > 50) renderShot(index + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+    })();
   </script>
 </body>
 </html>
