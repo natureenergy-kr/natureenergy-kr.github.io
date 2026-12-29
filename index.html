@@ -1257,6 +1257,36 @@
     .site-footer a { color: var(--brand); font-weight: 700; }
     .site-footer .footer-copy { font-size: 12px; opacity: 0.85; }
 
+    /* 방문자 수 카운터 (푸터) */
+    .visitor-counter {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-self: start;
+      margin-top: 2px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.4;
+      font-variant-numeric: tabular-nums;
+    }
+    .visitor-counter[hidden],
+    .visitor-counter [hidden] { display: none; }
+    .visitor-counter strong { color: var(--brand); font-weight: 800; }
+    .visitor-counter .vc-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--brand);
+      flex: none;
+    }
+    .visitor-counter .vc-sep { opacity: 0.6; }
+
     /* Mobile sticky bar */
     .mobile-bar {
       position: fixed;
@@ -1282,6 +1312,7 @@
       .tabbar { display: none; }
     </style>
   </noscript>
+  <!-- ANALYTICS_SCRIPT_SLOT: 관리자용 상세 통계 스크립트 자리 — 나중에 이 주석 바로 아래에 <script> 1줄을 추가합니다. (예: GoatCounter 등) -->
 </head>
 <body>
   <header class="site-head">
@@ -1951,6 +1982,12 @@
         <li>전화 <a href="tel:02-852-8471">02-852-8471</a> · 팩스 0504-038-8471 · 이메일 <a href="mailto:nakwonesther@naver.com">nakwonesther@naver.com</a></li>
         <li>홈페이지 <a href="https://www.natureenergy.co.kr">www.natureenergy.co.kr</a></li>
       </ul>
+      <div class="visitor-counter" id="visitorCounter" title="홈페이지 방문자 수 (오늘 · 누적)" hidden>
+        <span class="vc-dot" aria-hidden="true"></span>
+        <span class="vc-text" id="vcTodayWrap">오늘 <strong id="vcToday">0</strong>명</span>
+        <span class="vc-sep" id="vcSep" aria-hidden="true">·</span>
+        <span class="vc-text" id="vcTotalWrap">누적 <strong id="vcTotal">0</strong>명</span>
+      </div>
       <div class="footer-copy">© 네이처에너지솔루션. All rights reserved.</div>
     </footer>
   </main>
@@ -2300,6 +2337,65 @@
         });
       });
       refresh();
+    })();
+  </script>
+
+  <script>
+    (function () {
+      // 방문자 수 카운터: 무료 JSON 카운터 API(Abacus, abacus.jasoncameron.dev)로 오늘/누적 방문 수를 받아 푸터에 표시
+      // · 같은 브라우저 세션(탭) 안에서는 새로고침해도 중복으로 세지 않음 (sessionStorage)
+      // · '오늘' 카운트는 한국 시간(KST) 날짜별 키(today-YYYYMMDD)를 사용
+      // · 서비스 오류·차단 시에는 오류 없이 카운터를 조용히 숨김
+      var el = document.getElementById("visitorCounter");
+      if (!el) return;
+      var todayEl = document.getElementById("vcToday");
+      var todayWrap = document.getElementById("vcTodayWrap");
+      var totalEl = document.getElementById("vcTotal");
+      var totalWrap = document.getElementById("vcTotalWrap");
+      var sep = document.getElementById("vcSep");
+      var API = "https://abacus.jasoncameron.dev";
+      var NS = "natureenergy.co.kr";
+      var TOTAL_KEY = "visits";
+      var SESSION_KEY = "ne_visit_counted";
+
+      function kstDateKey() {
+        var kst = new Date(Date.now() + 9 * 60 * 60 * 1000);
+        var m = String(kst.getUTCMonth() + 1).padStart(2, "0");
+        var d = String(kst.getUTCDate()).padStart(2, "0");
+        return kst.getUTCFullYear() + m + d;
+      }
+      function fmt(n) {
+        return Number(n).toLocaleString("ko-KR");
+      }
+      function call(endpoint, key) {
+        var url = API + "/" + endpoint + "/" + encodeURIComponent(NS) + "/" + encodeURIComponent(key);
+        return fetch(url, { cache: "no-store" })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) {
+            return data && typeof data.value === "number" && isFinite(data.value) ? data.value : null;
+          })
+          .catch(function () { return null; });
+      }
+
+      var todayKey = "today-" + kstDateKey();
+      var counted = false;
+      try { counted = sessionStorage.getItem(SESSION_KEY) === todayKey; } catch (e) { counted = false; }
+      var action = counted ? "get" : "hit";
+
+      Promise.all([call(action, TOTAL_KEY), call(action, todayKey)]).then(function (res) {
+        var total = res[0];
+        var today = res[1];
+        if (!counted && (total !== null || today !== null)) {
+          try { sessionStorage.setItem(SESSION_KEY, todayKey); } catch (e) {}
+        }
+        if (total === null && today === null) return; // 조회 실패 → 숨김 유지
+        if (today !== null) todayEl.textContent = fmt(today);
+        else todayWrap.hidden = true;
+        if (total !== null) totalEl.textContent = fmt(total);
+        else totalWrap.hidden = true;
+        if (today === null || total === null) sep.hidden = true;
+        el.hidden = false;
+      });
     })();
   </script>
 </body>
