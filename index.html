@@ -2607,7 +2607,7 @@
           var bad = validate(d);
           if (bad) { showErr(bad.msg); focusField(bad.el); return; }
           showErr("");
-          window.location.href = quoteMailto(d);
+          if (mailBtn) mailBtn.click();
         });
       }
       if (mailBtn) {
