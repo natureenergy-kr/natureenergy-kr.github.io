@@ -2285,6 +2285,8 @@
       });
       mail.addEventListener("click", function () {
         refresh();
+        status.hidden = false;
+        status.textContent = "메일 앱이 열리지 않으면 '내용 복사하기'를 눌러 복사한 내용을 nakwonesther@naver.com 으로 보내주세요.";
       });
       copy.addEventListener("click", function () {
         var text = quoteText(collect());
