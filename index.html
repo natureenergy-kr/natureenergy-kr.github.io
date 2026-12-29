@@ -2599,8 +2599,8 @@
       }
 
       if (writeForm) {
-        writeForm.addEventListener("input", refreshMailto);
-        writeForm.addEventListener("change", refreshMailto);
+        writeForm.addEventListener("input", function () { showErr(""); refreshMailto(); });
+        writeForm.addEventListener("change", function () { showErr(""); refreshMailto(); });
         writeForm.addEventListener("submit", function (e) {
           e.preventDefault();
           var d = collect();
@@ -2631,6 +2631,7 @@
       }
       if (copyBtn) {
         copyBtn.addEventListener("click", function () {
+          showErr("");
           var text = quoteText(collect());
           copyText(text).then(function (ok) {
             if (!writeStatus) return;
