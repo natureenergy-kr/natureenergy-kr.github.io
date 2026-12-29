@@ -1205,6 +1205,83 @@
     }
     .quote-status[hidden] { display: none; }
 
+
+    /* 견적문의 목록형 게시판 (정적) */
+    .qb-head { text-align: center; padding: 6px 0 0; }
+    .qb-title { margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.3; color: var(--text); }
+    .qb-title-bar { display: block; width: 68px; height: 4px; border-radius: 999px; background: var(--accent); margin: 10px auto 0; }
+    .qb-top { margin-top: 20px; display: grid; gap: 10px; }
+    .qb-top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .qb-count { font-size: 15px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+    .qb-count strong { color: var(--brand); font-weight: 800; }
+    .qb-search { display: flex; gap: 8px; }
+    .qb-search input { flex: 1 1 auto; min-width: 0; min-height: 48px; padding: 10px 14px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-size: 15px; }
+    .qb-search input::placeholder { color: var(--text-muted); opacity: 0.8; }
+    .qb-search input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 20%, transparent); }
+    .qb-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 48px; padding: 0 16px; border-radius: 10px; border: 1.5px solid transparent; font: inherit; font-size: 14.5px; font-weight: 800; line-height: 1.2; cursor: pointer; white-space: nowrap; flex: none; }
+    .qb-btn:disabled { opacity: 0.6; cursor: default; }
+    .qb-btn:active:not(:disabled) { transform: translateY(1px); }
+    .qb-btn-search { background: var(--brand-deep); color: #fff; }
+    .qb-btn-write { background: var(--brand); color: var(--on-brand); }
+    .qb-btn-ghost { background: var(--surface); border-color: var(--border); color: var(--text); }
+
+    .qb-list { margin-top: 14px; border-top: 3px solid var(--brand-deep); background: var(--surface); border-left: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); border-radius: 0 0 14px 14px; box-shadow: var(--shadow); overflow: hidden; }
+    .qb-item { border-bottom: 1px solid var(--border); }
+    .qb-item:last-child { border-bottom: 0; }
+    .qb-item[hidden] { display: none !important; }
+    .qb-row { display: flex; align-items: flex-start; gap: 8px; width: 100%; padding: 16px 14px 0; border: 0; background: transparent; color: var(--text); text-align: left; font: inherit; cursor: pointer; }
+    .qb-row:active { background: var(--surface-soft); }
+    .qb-badge { flex: none; display: inline-flex; align-items: center; height: 25px; margin-top: 1px; padding: 0 9px; border-radius: 6px; background: #c2410c; color: #fff; font-size: 13px; font-weight: 800; letter-spacing: 0.02em; }
+    .qb-subject { flex: 1 1 auto; min-width: 0; font-size: 16.5px; font-weight: 800; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+    .qb-chev { flex: none; width: 20px; height: 20px; margin-top: 3px; color: var(--text-muted); transition: transform 0.15s ease; }
+    .qb-row[aria-expanded="true"] .qb-chev { transform: rotate(180deg); color: var(--brand); }
+    .qb-meta { display: flex; flex-wrap: wrap; gap: 2px 14px; padding: 4px 14px 14px; font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+    .qb-item.open .qb-meta { padding-bottom: 10px; }
+    .qb-detail { margin: 0 14px 16px; padding-top: 12px; border-top: 1px dashed var(--border); }
+    .qb-detail[hidden] { display: none !important; }
+    .qb-detail-body { margin: 0; font-size: 15px; line-height: 1.75; color: var(--text); white-space: pre-line; word-break: keep-all; overflow-wrap: anywhere; }
+    .qb-detail-actions { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 12px; }
+    @media (min-width: 520px) { .qb-detail-actions { grid-template-columns: 1fr 1fr; } }
+    .qb-detail-actions .btn { width: 100%; }
+    .qb-detail-actions .btn-outline { background: var(--surface); }
+    .qb-detail-contact { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font-size: 14.5px; font-weight: 700; word-break: break-all; }
+    .qb-detail-contact a { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+    .qb-empty { margin: 0; padding: 36px 16px; text-align: center; color: var(--text-muted); font-size: 14px; line-height: 1.7; }
+    .qb-empty[hidden] { display: none !important; }
+    .qb-empty .qb-btn { margin-top: 12px; }
+
+    .qb-foot { margin-top: 16px; display: grid; gap: 12px; }
+    .qb-contact { display: flex; flex-wrap: wrap; gap: 10px; }
+    .qb-contact .btn { flex: 1 1 150px; }
+    .qb-contact .btn-outline { background: var(--surface); }
+    .qb-foot-note { margin: 0; font-size: 12.5px; color: var(--text-muted); line-height: 1.65; text-align: center; word-break: keep-all; }
+
+    /* 견적문의 글쓰기 모달 */
+    .qb-modal { position: fixed; inset: 0; z-index: 80; display: flex; align-items: flex-end; justify-content: center; }
+    .qb-modal[hidden] { display: none !important; }
+    .qb-backdrop { position: absolute; inset: 0; background: rgba(7, 21, 12, 0.55); }
+    .qb-dialog { position: relative; width: 100%; max-width: 640px; max-height: 90vh; overflow-y: auto; background: var(--surface); color: var(--text); border-radius: 22px 22px 0 0; box-shadow: var(--shadow); padding: 20px 18px calc(22px + env(safe-area-inset-bottom)); }
+    .qb-dialog:focus { outline: none; }
+    @media (min-width: 640px) {
+      .qb-modal { align-items: center; padding: 24px; }
+      .qb-dialog { border-radius: 20px; padding: 24px; }
+    }
+    .qb-dialog-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .qb-dialog-title { margin: 0; font-size: 19px; font-weight: 800; line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
+    .qb-dialog-desc { margin: 4px 0 0; font-size: 13.5px; color: var(--text-muted); line-height: 1.6; }
+    .qb-x { flex: none; width: 44px; height: 44px; margin: -10px -10px 0 0; border: 0; border-radius: 10px; background: transparent; color: var(--text-muted); font-size: 20px; line-height: 1; cursor: pointer; }
+    .qb-x:active { background: var(--surface-soft); }
+    .qb-err { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: #fdecea; border: 1px solid #e6a39d; color: #8a1c14; font-size: 13px; font-weight: 700; line-height: 1.5; }
+    @media (prefers-color-scheme: dark) { .qb-err { background: #3a1a17; border-color: #7c352e; color: #ffc9c2; } }
+    .qb-req { color: #c2410c; }
+    .qb-write-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .qb-write-actions .btn { flex: 1 1 180px; }
+    .qb-write-actions .btn-outline { background: var(--surface); }
+    .qb-write-note { margin: 12px 0 0; font-size: 12.5px; color: var(--text-muted); line-height: 1.6; }
+    .qb-status { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--brand-light); border: 1px solid var(--brand); color: var(--text); font-size: 13.5px; font-weight: 700; line-height: 1.6; white-space: pre-line; }
+    .qb-status[hidden] { display: none !important; }
+    .qb-modal [hidden] { display: none !important; }
+
     /* Contact & Footer */
     .contact-card {
       background: var(--brand-deep);
@@ -1406,7 +1483,7 @@
         </a>
         <a class="quick-card" href="#quote">
           <span class="quick-icon" aria-hidden="true">📝</span>
-          <span><h3>견적문의</h3><p>건물 유형·지역·면적만 적어 메일 또는 문자로 간편 접수</p></span>
+          <span><h3>견적문의</h3><p>공지·간편 견적문의 — 건물 유형·지역·면적을 남기면 메일·전화로 답변</p></span>
           <span class="quick-arrow" aria-hidden="true">→</span>
         </a>
         <a class="quick-card" href="#contact">
@@ -1876,66 +1953,162 @@
     </script>
     <!-- BOARD_POSTS_END -->
 
-    <!-- 견적문의 -->
+    <!-- 견적문의 (목록형 · 공지 3건 + 검색 + 글쓰기 모달) -->
     <section class="view" id="view-quote" data-view="quote" aria-label="견적문의" hidden>
-      <div class="sec-head">
-        <div class="sec-eyebrow">Quote Request</div>
-        <h2 class="sec-title">간편 견적문의</h2>
-        <p class="sec-desc">아래 항목을 채우고 <strong>메일로 보내기</strong> 또는 <strong>내용 복사하기</strong>로 바로 문의해 주세요. 전화(02-852-8471) 한 통으로도 상담 가능합니다.</p>
+      <div class="qb-head">
+        <h2 class="qb-title">견적문의</h2>
+        <span class="qb-title-bar" aria-hidden="true"></span>
       </div>
-      <form class="quote-box" id="quoteForm" novalidate>
-        <div class="form-grid">
-          <div class="field">
-            <label for="qBuilding">건물 유형</label>
-            <select id="qBuilding" name="building">
-              <option value="">선택해 주세요</option>
-              <option value="공장">공장</option>
-              <option value="창고">창고</option>
-              <option value="축사">축사</option>
-              <option value="상가">상가</option>
-              <option value="주택">주택</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="qRegion">설치 지역 (시·군)</label>
-            <input id="qRegion" name="region" type="text" autocomplete="off" placeholder="예: 경기 화성시">
-          </div>
-          <div class="field">
-            <label for="qArea">대략적인 지붕 면적</label>
-            <div class="input-unit">
-              <input id="qArea" name="area" type="number" inputmode="numeric" min="0" step="1" placeholder="예: 200">
-              <span>평</span>
+
+      <div class="qb-top">
+        <div class="qb-top-row">
+          <div class="qb-count" aria-live="polite">전체 : <strong id="qbTotal">3</strong></div>
+          <button type="button" class="qb-btn qb-btn-write" id="qbWriteBtn" aria-haspopup="dialog">✏️ 글쓰기</button>
+        </div>
+        <form class="qb-search" id="qbSearchForm" role="search">
+          <input id="qbSearchInput" type="search" placeholder="검색어" aria-label="검색어" autocomplete="off">
+          <button type="submit" class="qb-btn qb-btn-search">검색하기</button>
+        </form>
+      </div>
+
+      <div class="qb-list" id="qbList" aria-live="polite">
+        <article class="qb-item" data-qb-item>
+          <button type="button" class="qb-row" id="qbRow1" data-qb-toggle aria-expanded="false" aria-controls="qbDetail1">
+            <span class="qb-badge">공지</span>
+            <span class="qb-subject">햇빛소득마을·건물지원사업, 전문 기업에 맡기세요 ☎ 02-852-8471</span>
+            <svg class="qb-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="qb-meta"><span>관리자</span><span>2026-12-29</span><span>안내</span></div>
+          <div class="qb-detail" id="qbDetail1" hidden>
+            <p class="qb-detail-body">2027년 한국에너지공단 건물지원·금융지원 사업과 햇빛소득마을 사업, 건물주의 조건에 맞게 준비해 드립니다.
+
+· 건물지원·금융지원 신청 조건 사전 점검
+· 햇빛소득마을(마을·건물 지붕) 맞춤 상담
+· 인허가부터 시공·사후관리까지 원스톱</p>
+            <div class="qb-detail-actions">
+              <a class="btn btn-primary" href="tel:02-852-8471">📞 02-852-8471 전화 상담</a>
+              <button type="button" class="btn btn-outline" data-qb-write>✏️ 견적문의</button>
             </div>
           </div>
-          <div class="field">
-            <label for="qMethod">희망 방식</label>
-            <select id="qMethod" name="method">
-              <option value="상담 후 결정" selected>상담 후 결정</option>
-              <option value="자가소비형 (전기요금 절감)">자가소비형 (전기요금 절감)</option>
-              <option value="발전사업(매전)형 (SMP·REC)">발전사업(매전)형 (SMP·REC)</option>
-            </select>
+        </article>
+
+        <article class="qb-item" data-qb-item>
+          <button type="button" class="qb-row" id="qbRow2" data-qb-toggle aria-expanded="false" aria-controls="qbDetail2">
+            <span class="qb-badge">공지</span>
+            <span class="qb-subject">RE100, 기업 맞춤 컨설팅 ☎ 02-852-8471</span>
+            <svg class="qb-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="qb-meta"><span>관리자</span><span>2026-12-29</span><span>안내</span></div>
+          <div class="qb-detail" id="qbDetail2" hidden>
+            <p class="qb-detail-body">공장·물류센터 지붕 태양광으로 RE100 이행과 전기요금 절감을 함께 설계합니다.
+
+· 기업별 RE100 로드맵·재생에너지 조달 컨설팅
+· 지붕 면적·전기 사용량 분석, 예상 절감액 산정
+· 자가소비형·발전사업형 방식 비교 제안</p>
+            <div class="qb-detail-actions">
+              <a class="btn btn-primary" href="tel:02-852-8471">📞 02-852-8471 전화 상담</a>
+              <button type="button" class="btn btn-outline" data-qb-write>✏️ 견적문의</button>
+            </div>
           </div>
-          <div class="field">
-            <label for="qName">성함 / 업체명</label>
-            <input id="qName" name="name" type="text" autocomplete="name" placeholder="예: 홍길동 / ○○공업">
+        </article>
+
+        <article class="qb-item" data-qb-item>
+          <button type="button" class="qb-row" id="qbRow3" data-qb-toggle aria-expanded="false" aria-controls="qbDetail3">
+            <span class="qb-badge">공지</span>
+            <span class="qb-subject">태양광 설치 전화상담 ☎ 02-852-8471</span>
+            <svg class="qb-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="qb-meta"><span>관리자</span><span>2026-12-29</span><span>안내</span></div>
+          <div class="qb-detail" id="qbDetail3" hidden>
+            <p class="qb-detail-body">태양광 설치를 고민 중이시면 전화 한 통으로 충분합니다.
+
+· 인허가·선로 검토부터 자금 계획·시공·사후관리까지 원스톱 상담
+· 건축물대장·전기요금 고지서 기준 사업성 확인
+· 태양광 20년 실무 경험의 전문가가 직접 응대</p>
+            <div class="qb-detail-contact">
+              <span>전화 <a href="tel:02-852-8471">02-852-8471</a></span>
+              <span>이메일 <a href="mailto:nakwonesther@naver.com">nakwonesther@naver.com</a></span>
+            </div>
           </div>
-          <div class="field">
-            <label for="qContact">연락처</label>
-            <input id="qContact" name="contact" type="tel" inputmode="tel" autocomplete="tel" placeholder="예: 010-0000-0000">
-          </div>
-          <div class="field field-full">
-            <label for="qMessage">문의 내용</label>
-            <textarea id="qMessage" name="message" rows="4" placeholder="궁금한 점이나 원하시는 일정, 전기요금 관련 사항을 자유롭게 적어 주세요."></textarea>
-          </div>
+        </article>
+
+        <p class="qb-empty" id="qbEmpty" hidden>‘<span id="qbEmptyWord"></span>’ 검색 결과가 없습니다.<br><button type="button" class="qb-btn qb-btn-ghost" id="qbClearBtn">전체 보기</button></p>
+      </div>
+
+      <div class="qb-foot">
+        <div class="qb-contact">
+          <a class="btn btn-primary" href="tel:02-852-8471">📞 02-852-8471 전화 상담</a>
+          <a class="btn btn-outline" href="mailto:nakwonesther@naver.com">✉️ 이메일 문의</a>
         </div>
-        <div class="quote-actions">
-          <a class="btn btn-primary" id="quoteMail" href="mailto:nakwonesther@naver.com">✉️ 메일로 보내기</a>
-          <button class="btn btn-outline" type="button" id="quoteCopy">📋 내용 복사하기</button>
-          <a class="btn btn-outline" href="tel:02-852-8471">📞 02-852-8471 바로 걸기</a>
-        </div>
-        <p class="quote-note">※ 메일로 보내기를 누르면 사용 중인 메일 앱에 제목과 내용이 미리 채워진 메일 창이 열립니다. 복사한 내용은 문자·카카오톡·메일로 바로 보내실 수 있습니다.</p>
-        <div class="quote-status" id="quoteStatus" role="status" aria-live="polite" hidden></div>
-      </form>
+        <p class="qb-foot-note">견적 문의는 '글쓰기'로 접수(메일·복사) 또는 02-852-8471 전화 상담으로 바로 받아보실 수 있습니다.</p>
+      </div>
+
+      <!-- 글쓰기 모달 (간편 견적문의) -->
+      <div class="qb-modal" id="qbWriteModal" role="dialog" aria-modal="true" aria-labelledby="qbWriteTitle" hidden>
+        <div class="qb-backdrop" data-qb-close></div>
+        <form class="qb-dialog" id="qbWriteForm" tabindex="-1" novalidate>
+          <div class="qb-dialog-head">
+            <div>
+              <h3 class="qb-dialog-title" id="qbWriteTitle">간편 견적문의</h3>
+              <p class="qb-dialog-desc">아래 내용을 적고 <strong>메일로 보내기</strong> 또는 <strong>내용 복사하기</strong>로 접수해 주세요. 전화 상담도 환영합니다.</p>
+            </div>
+            <button type="button" class="qb-x" aria-label="닫기" data-qb-close>✕</button>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="qbBuilding">건물 유형</label>
+              <select id="qbBuilding">
+                <option value="">선택해 주세요</option>
+                <option value="공장">공장</option>
+                <option value="창고">창고</option>
+                <option value="축사">축사</option>
+                <option value="상가">상가</option>
+                <option value="주택">주택</option>
+                <option value="기타">기타</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="qbRegion">설치 지역 (시·군)</label>
+              <input id="qbRegion" type="text" autocomplete="off" placeholder="예: 경기 화성시">
+            </div>
+            <div class="field">
+              <label for="qbArea">지붕 면적</label>
+              <div class="input-unit">
+                <input id="qbArea" type="number" inputmode="numeric" min="0" step="1" placeholder="예: 200">
+                <span>평</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="qbGoal">희망 방식</label>
+              <select id="qbGoal">
+                <option value="상담 후 결정" selected>상담 후 결정</option>
+                <option value="자가소비형 (전기요금 절감)">자가소비형 (전기요금 절감)</option>
+                <option value="발전사업(매전)형 (SMP·REC)">발전사업형 (매전) (SMP·REC)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="qbName">성함 / 업체명 <span class="qb-req">*</span></label>
+              <input id="qbName" type="text" maxlength="60" autocomplete="name" placeholder="예: 홍길동 / ○○공업" required>
+            </div>
+            <div class="field">
+              <label for="qbPhone">연락처</label>
+              <input id="qbPhone" type="tel" inputmode="tel" maxlength="40" autocomplete="tel" placeholder="예: 010-0000-0000">
+            </div>
+            <div class="field field-full">
+              <label for="qbContent">문의 내용 <span class="qb-req">*</span></label>
+              <textarea id="qbContent" rows="5" maxlength="5000" placeholder="궁금한 점이나 원하시는 일정, 전기요금 관련 사항을 자유롭게 적어 주세요." required></textarea>
+            </div>
+          </div>
+          <div class="qb-err" id="qbWriteErr" role="alert" hidden></div>
+          <div class="qb-write-actions">
+            <a class="btn btn-primary" id="qbMailBtn" href="mailto:nakwonesther@naver.com">✉️ 메일로 보내기</a>
+            <button type="button" class="btn btn-outline" id="qbCopyBtn">📋 내용 복사하기</button>
+            <a class="btn btn-outline" href="tel:02-852-8471">📞 02-852-8471 바로 걸기</a>
+          </div>
+          <p class="qb-write-note">※ 메일 앱이 열리지 않으면 '내용 복사하기'로 복사한 내용을 nakwonesther@naver.com 으로 보내주세요. 연락처는 상담 답변 용도로만 사용합니다.</p>
+          <p class="qb-status" id="qbWriteStatus" role="status" aria-live="polite" hidden></p>
+        </form>
+      </div>
     </section>
 
     <!-- 상담문의 -->
@@ -2246,13 +2419,113 @@
 
   <script>
     (function () {
-      // 견적문의: 입력값을 메일 초안(mailto) 또는 복사용 텍스트로 생성
-      var form = document.getElementById("quoteForm");
-      var mail = document.getElementById("quoteMail");
-      var copy = document.getElementById("quoteCopy");
-      var status = document.getElementById("quoteStatus");
-      if (!form || !mail || !copy || !status) return;
+      // 견적문의 목록형: 공지 검색(즉시 필터) + 펼쳐 보기 + 글쓰기 모달(메일·복사·전화)
+      var listEl = document.getElementById("qbList");
+      var totalEl = document.getElementById("qbTotal");
+      var searchForm = document.getElementById("qbSearchForm");
+      var searchInput = document.getElementById("qbSearchInput");
+      var emptyEl = document.getElementById("qbEmpty");
+      var emptyWord = document.getElementById("qbEmptyWord");
+      var clearBtn = document.getElementById("qbClearBtn");
+      if (!listEl || !totalEl) return;
+
+      var items = Array.prototype.slice.call(listEl.querySelectorAll("[data-qb-item]"));
+
+      function applySearch(raw) {
+        var q = String(raw || "").trim();
+        var ql = q.toLowerCase();
+        var shown = 0;
+        items.forEach(function (it) {
+          var hay = (it.textContent || "").toLowerCase();
+          var hit = !ql || hay.indexOf(ql) !== -1;
+          it.hidden = !hit;
+          if (hit) shown++;
+        });
+        totalEl.textContent = shown.toLocaleString("ko-KR");
+        if (emptyEl) {
+          var none = !!ql && shown === 0;
+          emptyEl.hidden = !none;
+          if (none && emptyWord) emptyWord.textContent = q;
+        }
+      }
+
+      if (searchForm) {
+        searchForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          applySearch(searchInput ? searchInput.value : "");
+        });
+      }
+      if (searchInput) {
+        searchInput.addEventListener("input", function () { applySearch(searchInput.value); });
+        searchInput.addEventListener("search", function () { applySearch(searchInput.value); });
+      }
+      if (clearBtn) {
+        clearBtn.addEventListener("click", function () {
+          if (searchInput) searchInput.value = "";
+          applySearch("");
+          if (searchInput) { try { searchInput.focus(); } catch (e) {} }
+        });
+      }
+
+      // ---- 공지 펼쳐 보기 ----
+      listEl.addEventListener("click", function (e) {
+        var t = e.target;
+        if (!t || !t.closest) return;
+        var toggle = t.closest("[data-qb-toggle]");
+        if (toggle) {
+          var detail = document.getElementById(toggle.getAttribute("aria-controls"));
+          var open = toggle.getAttribute("aria-expanded") === "true";
+          toggle.setAttribute("aria-expanded", open ? "false" : "true");
+          if (detail) detail.hidden = open;
+          var item = toggle.closest(".qb-item");
+          if (item) item.classList.toggle("open", !open);
+          return;
+        }
+        var w = t.closest("[data-qb-write]");
+        if (w) {
+          openWrite();
+        }
+      });
+
+      // ---- 글쓰기 모달 ----
+      var writeModal = document.getElementById("qbWriteModal");
+      var writeForm = document.getElementById("qbWriteForm");
+      var writeErr = document.getElementById("qbWriteErr");
+      var writeStatus = document.getElementById("qbWriteStatus");
+      var writeBtn = document.getElementById("qbWriteBtn");
+      var mailBtn = document.getElementById("qbMailBtn");
+      var copyBtn = document.getElementById("qbCopyBtn");
       var EMAIL = "nakwonesther@naver.com";
+
+      function showErr(msg) {
+        if (!writeErr) return;
+        writeErr.textContent = msg || "";
+        writeErr.hidden = !msg;
+      }
+      function openWrite() {
+        if (!writeModal) return;
+        if (writeForm) writeForm.reset();
+        showErr("");
+        if (writeStatus) { writeStatus.hidden = true; writeStatus.textContent = ""; }
+        refreshMailto();
+        writeModal.hidden = false;
+        document.documentElement.style.overflow = "hidden";
+        if (writeForm) { try { writeForm.focus(); } catch (e) {} }
+      }
+      function closeWrite() {
+        if (!writeModal || writeModal.hidden) return;
+        writeModal.hidden = true;
+        document.documentElement.style.overflow = "";
+        if (writeBtn) { try { writeBtn.focus(); } catch (e) {} }
+      }
+      document.addEventListener("click", function (e) {
+        var t = e.target;
+        if (t && t.closest && t.closest("[data-qb-close]")) closeWrite();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && writeModal && !writeModal.hidden) closeWrite();
+      });
+      if (writeBtn) writeBtn.addEventListener("click", openWrite);
 
       function val(id) {
         var el = document.getElementById(id);
@@ -2260,13 +2533,13 @@
       }
       function collect() {
         return {
-          building: val("qBuilding"),
-          region: val("qRegion"),
-          area: val("qArea"),
-          method: val("qMethod"),
-          name: val("qName"),
-          contact: val("qContact"),
-          message: val("qMessage")
+          building: val("qbBuilding"),
+          region: val("qbRegion"),
+          area: val("qbArea"),
+          goal: val("qbGoal"),
+          name: val("qbName"),
+          phone: val("qbPhone"),
+          content: val("qbContent")
         };
       }
       function quoteText(d) {
@@ -2276,21 +2549,30 @@
           "· 건물 유형: " + (d.building || "미입력"),
           "· 설치 지역(시·군): " + (d.region || "미입력"),
           "· 지붕 면적: " + (d.area ? d.area + "평" : "미입력"),
-          "· 희망 방식: " + (d.method || "미입력"),
+          "· 희망 방식: " + (d.goal || "미입력"),
           "· 성함/업체명: " + (d.name || "미입력"),
-          "· 연락처: " + (d.contact || "미입력"),
-          "· 문의 내용: " + (d.message || "미입력")
+          "· 연락처: " + (d.phone || "미입력"),
+          "",
+          "문의 내용:",
+          (d.content || "미입력")
         ].join("\n");
       }
       function quoteMailto(d) {
         var label = [d.region, d.building].filter(Boolean).join(" ");
-        var subject = "[네이처에너지솔루션 견적문의] " + (label || "태양광 설치 상담");
+        var subject = "[네이처에너지솔루션 견적문의] " + (label || (d.name ? d.name + " 태양광 상담" : "태양광 설치 상담"));
         return "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(quoteText(d));
       }
-      function refresh() {
-        var d = collect();
-        mail.setAttribute("href", quoteMailto(d));
-        return d;
+      function refreshMailto() {
+        if (mailBtn) mailBtn.setAttribute("href", quoteMailto(collect()));
+      }
+      function validate(d) {
+        if (!d.name) return { msg: "성함 / 업체명을 입력해 주세요.", el: "qbName" };
+        if (!d.content) return { msg: "문의 내용을 입력해 주세요.", el: "qbContent" };
+        return null;
+      }
+      function focusField(id) {
+        var el = document.getElementById(id);
+        if (el && typeof el.focus === "function") { try { el.focus(); } catch (e) {} }
       }
       function legacyCopy(text) {
         try {
@@ -2315,29 +2597,54 @@
         return Promise.resolve(legacyCopy(text));
       }
 
-      form.addEventListener("input", refresh);
-      form.addEventListener("change", refresh);
-      form.addEventListener("submit", function (e) {
-        e.preventDefault();
-        refresh();
-      });
-      mail.addEventListener("click", function () {
-        refresh();
-        status.hidden = false;
-        status.textContent = "메일 앱이 열리지 않으면 '내용 복사하기'를 눌러 복사한 내용을 nakwonesther@naver.com 으로 보내주세요.";
-      });
-      copy.addEventListener("click", function () {
-        var text = quoteText(collect());
-        copyText(text).then(function (ok) {
-          status.hidden = false;
-          if (ok) {
-            status.textContent = "복사되었습니다. 전화(02-852-8471) 또는 문자/메일로 보내주세요.";
-          } else {
-            status.textContent = "브라우저에서 자동 복사가 막혔습니다. 아래 내용을 선택해 직접 복사해 주세요.\n\n" + text;
+      if (writeForm) {
+        writeForm.addEventListener("input", refreshMailto);
+        writeForm.addEventListener("change", refreshMailto);
+        writeForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var d = collect();
+          refreshMailto();
+          var bad = validate(d);
+          if (bad) { showErr(bad.msg); focusField(bad.el); return; }
+          showErr("");
+          window.location.href = quoteMailto(d);
+        });
+      }
+      if (mailBtn) {
+        mailBtn.addEventListener("click", function (e) {
+          var d = collect();
+          var bad = validate(d);
+          if (bad) {
+            e.preventDefault();
+            showErr(bad.msg);
+            focusField(bad.el);
+            return;
+          }
+          showErr("");
+          refreshMailto();
+          if (writeStatus) {
+            writeStatus.hidden = false;
+            writeStatus.textContent = "메일 앱이 열리지 않으면 '내용 복사하기'를 눌러 복사한 내용을 " + EMAIL + " 으로 보내주세요.";
           }
         });
-      });
-      refresh();
+      }
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          var text = quoteText(collect());
+          copyText(text).then(function (ok) {
+            if (!writeStatus) return;
+            writeStatus.hidden = false;
+            if (ok) {
+              writeStatus.textContent = "복사되었습니다. 문자·카카오톡·메일로 " + EMAIL + " 에 보내주시거나 전화 02-852-8471 로 문의해 주세요.";
+            } else {
+              writeStatus.textContent = "브라우저에서 자동 복사가 막혔습니다. 아래 내용을 길게 눌러 직접 복사해 주세요.\n\n" + text;
+            }
+          });
+        });
+      }
+
+      refreshMailto();
+      applySearch("");
     })();
   </script>
 
